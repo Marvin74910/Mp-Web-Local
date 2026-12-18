@@ -1,0 +1,72 @@
+# MP Web Local — site vitrine (mpweblocal.fr)
+
+Site one-page ultra léger (HTML/CSS/JS pur, **aucune dépendance**), pensé mobile d'abord et optimisé pour le référencement local en Haute-Savoie (74), Savoie (73) et Ain (01).
+
+- Page d'accueil ≈ 14 Ko compressée, CSS et JS intégrés : **une seule requête** pour l'affichage.
+- Aucune police externe, aucun traceur, aucun cookie.
+- Données structurées Schema.org (`ProfessionalService` / `LocalBusiness`, zones desservies, offres et prix, horaires, `WebSite`, `WebPage`, `VideoObject` automatique dès que la vidéo est renseignée).
+- `sitemap.xml`, `robots.txt`, balises Open Graph, page 404, mentions légales.
+
+## 1. Compléter vos informations
+
+Tout se règle dans **`site.config.mjs`** :
+
+| Champ | À faire |
+|---|---|
+| `ownerName` | Votre nom (mentions légales) |
+| `siret` | Votre numéro SIRET |
+| `phone.display` / `phone.e164` | Votre numéro (ex. `06 12 34 56 78` / `+33612345678`) |
+| `address.locality` / `postalCode` | Votre ville : renforce fortement le référencement local |
+| `hours` | Vos horaires de disponibilité |
+| `sameAs` | Lien de votre fiche Google Business, réseaux sociaux |
+| `formEndpoint` | Adresse d'envoi du formulaire (voir ci-dessous) |
+
+Chaque build affiche la liste de ce qui reste à compléter.
+
+## 2. Vidéo de MP Auto Perfection
+
+1. Déposez la vidéo dans `public/videos/mp-auto-perfection.mp4` (MP4 H.264, 720p, idéalement < 15 Mo).
+2. (Optionnel) Déposez une image d'aperçu dans `public/images/` et indiquez-la dans `video.poster`.
+3. Renseignez `video.uploadDate` (ex. `2026-12-18`) pour que Google puisse l'afficher dans ses résultats vidéo.
+
+Vidéo sur YouTube ? Remplissez seulement `video.youtubeId`.
+La vidéo n'est chargée qu'au clic sur « Play », donc la page reste rapide. Tant qu'elle n'est pas déposée, le lecteur affiche « La vidéo arrive très bientôt » avec un lien vers le site.
+
+**Ajouter une réalisation** : copiez le bloc `{ name: 'MP Auto Perfection', … }` dans `projects` et adaptez-le.
+
+## 3. Formulaire de contact
+
+Le site est statique : il faut un service d'envoi gratuit, par exemple [Formspree](https://formspree.io) (50 envois/mois offerts) :
+
+1. Créez un formulaire sur Formspree avec votre e-mail.
+2. Copiez l'adresse fournie (`https://formspree.io/f/xxxxxxx`) dans `formEndpoint`.
+
+Fonctionne aussi avec Web3Forms, Getform, etc. Si `formEndpoint` est vide, le formulaire ouvre la messagerie du visiteur avec la demande pré-remplie.
+
+## 4. Tester en local
+
+```bash
+npm run build        # génère dist/
+npm run dev          # build + aperçu sur http://localhost:3000
+```
+
+## 5. Mise en ligne sur Vercel
+
+1. Importez le dépôt GitHub dans Vercel : la configuration (`vercel.json`) est déjà prête (build `node build.mjs`, dossier `dist`).
+2. Dans *Settings → Domains*, ajoutez `mpweblocal.fr` **et** `www.mpweblocal.fr` (redirection automatique de www vers mpweblocal.fr).
+3. Après la mise en ligne :
+   - [Google Search Console](https://search.google.com/search-console) : ajoutez le domaine et envoyez `https://mpweblocal.fr/sitemap.xml`.
+   - Créez/complétez votre **fiche Google Business** (catégorie « Concepteur de sites Web »), avec le lien vers le site, puis ajoutez ce lien dans `sameAs`.
+   - Vérifiez les données structurées avec le [test des résultats enrichis](https://search.google.com/test/rich-results).
+
+## Structure
+
+```
+site.config.mjs     ← vos informations (seul fichier à modifier)
+src/index.html      ← page d'accueil (gabarit)
+src/mentions-legales.html, src/404.html
+src/partials/footer.html
+src/styles.css, src/main.js
+public/             ← images, icônes, vidéos (copiés tels quels)
+build.mjs           ← génère dist/
+```

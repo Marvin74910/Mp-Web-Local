@@ -32,6 +32,8 @@ Chaque build affiche la liste de ce qui reste à compléter.
 Vidéo sur YouTube ? Remplissez seulement `video.youtubeId`.
 La vidéo n'est chargée qu'au clic sur « Play », donc la page reste rapide. Tant qu'elle n'est pas déposée, le lecteur affiche « La vidéo arrive très bientôt » avec un lien vers le site.
 
+La vidéo actuelle (33 s, 1920x1080, H.264, 4,6 Mo) et son aperçu ont été générés automatiquement à partir du vrai site par `tools/video/make-video.cjs` (capture image par image, titres noir & or, encodage ffmpeg). Pour une nouvelle réalisation : copiez `tools/video/mp-auto-perfection.plan.json`, adaptez l'adresse, les positions de défilement (`node tools/video/discover.cjs <url>`) et les titres, puis lancez `node tools/video/make-video.cjs <plan>` (nécessite Playwright et ffmpeg).
+
 **Ajouter une réalisation** : copiez le bloc `{ name: 'MP Auto Perfection', … }` dans `projects` et adaptez-le.
 
 ## 3. Formulaire de contact

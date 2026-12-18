@@ -1,0 +1,155 @@
+{
+  "url": "https://mp-autoperfection.fr",
+  "host": "mp-autoperfection.fr",
+  "fps": 30,
+  "duration": 33,
+  "crf": 26,
+  "workdir": "tools/video/.work",
+  "output": "public/videos/mp-auto-perfection.mp4",
+  "poster": "public/images/mp-auto-perfection.jpg",
+  "posterAt": 2.75,
+  "logo": "public/logo-mark.svg",
+  "intro": {
+    "to": 2.6,
+    "kicker": "Réalisation MP Web Local",
+    "title": "MP Auto Perfection",
+    "sub": "Nettoyage auto & canapé à domicile · 74 · 01 · 73"
+  },
+  "outro": {
+    "from": 29.2,
+    "title": "Votre site aussi, clé en main.",
+    "sub": "<span class=\"gold\">mpweblocal.fr</span> · 06 43 40 02 12<br>Haute-Savoie · Savoie · Ain"
+  },
+  "desktop": [
+    {
+      "from": 2.2,
+      "to": 19.4,
+      "zoom": 0.02,
+      "keys": [
+        [
+          5.4,
+          0
+        ],
+        [
+          7.2,
+          1340
+        ],
+        [
+          9.4,
+          1340
+        ],
+        [
+          11.0,
+          2540
+        ],
+        [
+          13.0,
+          2540
+        ],
+        [
+          14.6,
+          4470
+        ],
+        [
+          16.0,
+          4470
+        ],
+        [
+          17.0,
+          5140
+        ],
+        [
+          19.4,
+          5140
+        ]
+      ]
+    },
+    {
+      "from": 25.6,
+      "to": 29.6,
+      "zoom": 0.035,
+      "keys": [
+        [
+          25.6,
+          6860
+        ],
+        [
+          29.6,
+          6860
+        ]
+      ]
+    }
+  ],
+  "mobile": [
+    {
+      "from": 19.0,
+      "to": 26.0,
+      "keys": [
+        [
+          20.2,
+          0
+        ],
+        [
+          23.0,
+          2160
+        ],
+        [
+          26.0,
+          2160
+        ]
+      ]
+    }
+  ],
+  "captions": [
+    {
+      "from": 2.9,
+      "to": 5.4,
+      "k": "Première impression",
+      "t": "Design sur mesure",
+      "s": "Une image pro et une promesse claire dès l'arrivée"
+    },
+    {
+      "from": 7.3,
+      "to": 9.4,
+      "k": "Tarifs",
+      "t": "Formules et prix clairs",
+      "s": "Le client compare et choisit en quelques secondes"
+    },
+    {
+      "from": 11.1,
+      "to": 13.0,
+      "k": "Prestations",
+      "t": "Chaque service bien présenté",
+      "s": "Canapés, matelas, tapis, chaises en tissu"
+    },
+    {
+      "from": 14.6,
+      "to": 16.0,
+      "k": "Confiance",
+      "t": "Les résultats en images",
+      "s": "Des avant / après qui rassurent"
+    },
+    {
+      "from": 17.1,
+      "to": 19.2,
+      "k": "Visibilité",
+      "t": "Optimisé pour Google",
+      "s": "Zones d'intervention 74 · 01 · 73 mises en avant"
+    },
+    {
+      "from": 19.5,
+      "to": 25.6,
+      "side": true,
+      "k": "Responsive",
+      "t": "Pensé pour mobile",
+      "s": "Rapide et lisible sur téléphone, avec le bouton d'appel toujours à portée de pouce."
+    },
+    {
+      "from": 26.0,
+      "to": 29.2,
+      "k": "Conversion",
+      "t": "Prise de contact rapide",
+      "s": "Appel, devis ou WhatsApp en un clic"
+    }
+  ]
+}

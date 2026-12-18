@@ -65,10 +65,10 @@ export default {
         // Option B : vidéo YouTube → mettez seulement l'identifiant (ex. 'dQw4w9WgXcQ')
         youtubeId: '',
         // Image d'aperçu (optionnelle) déposée dans /public/images/ — ex. '/images/mp-auto-perfection.jpg'
-        poster: '',
+        poster: '/images/mp-auto-perfection.jpg',
         // Infos pour Google (remplies = la vidéo peut apparaître dans les résultats vidéo)
-        uploadDate: '', // ex. '2026-12-18'
-        duration: '', // ex. 'PT1M30S' pour 1 min 30
+        uploadDate: '2026-12-18',
+        duration: 'PT33S', // 33 secondes
       },
     },
   ],

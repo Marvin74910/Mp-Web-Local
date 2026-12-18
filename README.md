@@ -36,14 +36,19 @@ La vidéo actuelle (33 s, 1920x1080, H.264, 4,6 Mo) et son aperçu ont été gé
 
 **Ajouter une réalisation** : copiez le bloc `{ name: 'MP Auto Perfection', … }` dans `projects` et adaptez-le.
 
-## 3. Formulaire de contact
+## 3. Formulaire de contact (Resend)
 
-Le site est statique : il faut un service d'envoi gratuit, par exemple [Formspree](https://formspree.io) (50 envois/mois offerts) :
+Les demandes sont envoyées par e-mail via [Resend](https://resend.com) par la fonction serveur `api/contact.js` (route `POST /api/contact`, déployée automatiquement par Vercel). Elle fonctionne aussi pour les visiteurs sans JavaScript (redirection vers `/merci` ou `/erreur-envoi`) et inclut un champ piège anti-robots, une limite d'envois par adresse IP et un contrôle de l'origine.
 
-1. Créez un formulaire sur Formspree avec votre e-mail.
-2. Copiez l'adresse fournie (`https://formspree.io/f/xxxxxxx`) dans `formEndpoint`.
+Variables d'environnement à définir dans **Vercel → Settings → Environment Variables** (environnement *Production*, et *Preview* si vous testez les aperçus), puis **redéployer** :
 
-Fonctionne aussi avec Web3Forms, Getform, etc. Si `formEndpoint` est vide, le formulaire ouvre la messagerie du visiteur avec la demande pré-remplie.
+| Variable | Obligatoire | Valeur |
+|---|---|---|
+| `RESEND_API_KEY` | oui | Clé API Resend (`re_…`), permission *Sending access* sur le domaine `mpweblocal.fr` |
+| `CONTACT_TO_EMAIL` | conseillée | Adresse qui reçoit les demandes (plusieurs possibles, séparées par des virgules). Par défaut : `mp.autoperfection74@gmail.com` |
+| `CONTACT_FROM_EMAIL` | non | Expéditeur. Par défaut : `MP Web Local <contact@mpweblocal.fr>` (doit être sur le domaine vérifié dans Resend) |
+
+En cas de problème : Vercel → Deployments → *Functions* / *Logs* (messages `[contact]`) et Resend → *Emails*.
 
 ## 4. Tester en local
 

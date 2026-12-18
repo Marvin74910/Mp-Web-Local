@@ -9,7 +9,9 @@
  * ============================================================
  */
 export default {
-  siteUrl: 'https://mpweblocal.fr',
+  // Doit correspondre au domaine principal choisi dans Vercel > Settings > Domains
+  // (actuellement www.mpweblocal.fr, l'apex mpweblocal.fr y redirige).
+  siteUrl: 'https://www.mpweblocal.fr',
   brand: 'MP Web Local',
 
   // --- Identité légale (mentions légales) ---------------------

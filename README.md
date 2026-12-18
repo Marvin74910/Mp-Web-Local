@@ -55,9 +55,9 @@ npm run dev          # build + aperçu sur http://localhost:3000
 ## 5. Mise en ligne sur Vercel
 
 1. Importez le dépôt GitHub dans Vercel : la configuration (`vercel.json`) est déjà prête (build `node build.mjs`, dossier `dist`).
-2. Dans *Settings → Domains*, ajoutez `mpweblocal.fr` **et** `www.mpweblocal.fr` (redirection automatique de www vers mpweblocal.fr).
+2. Dans *Settings → Domains*, ajoutez `mpweblocal.fr` **et** `www.mpweblocal.fr`. Le domaine principal est `www.mpweblocal.fr` (l'apex y redirige). La redirection se règle **uniquement** dans Vercel : si vous changez de domaine principal, mettez à jour `siteUrl` dans `site.config.mjs` (ne pas ajouter de redirection dans `vercel.json`, cela créerait une boucle).
 3. Après la mise en ligne :
-   - [Google Search Console](https://search.google.com/search-console) : ajoutez le domaine et envoyez `https://mpweblocal.fr/sitemap.xml`.
+   - [Google Search Console](https://search.google.com/search-console) : ajoutez le domaine et envoyez `https://www.mpweblocal.fr/sitemap.xml`.
    - Créez/complétez votre **fiche Google Business** (catégorie « Concepteur de sites Web »), avec le lien vers le site, puis ajoutez ce lien dans `sameAs`.
    - Vérifiez les données structurées avec le [test des résultats enrichis](https://search.google.com/test/rich-results).
 

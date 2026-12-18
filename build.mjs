@@ -9,6 +9,7 @@
 import { readFile, writeFile, mkdir, rm, cp, access } from 'node:fs/promises';
 import { join, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { createHash } from 'node:crypto';
 import config from './site.config.mjs';
 
 const root = dirname(fileURLToPath(import.meta.url));
@@ -174,6 +175,27 @@ const minCss = (css) =>
   css.replace(/\/\*[\s\S]*?\*\//g, '').replace(/\s+/g, ' ').replace(/\s*([{};:,])\s*/g, '$1').replace(/;}/g, '}').trim();
 const minJs = (js) =>
   js.replace(/\/\*[\s\S]*?\*\//g, '').split('\n').map((l) => l.trim()).filter(Boolean).join('\n');
+/* Ajoute ?v=<empreinte> aux fichiers de public/ référencés dans les pages :
+   chaque nouvelle version d'un fichier a une URL neuve (aucun cache ni redirection mémorisée ne peut la bloquer). */
+const hashCache = new Map();
+async function fileHash(rel) {
+  if (!hashCache.has(rel)) {
+    const full = join(pub, rel);
+    hashCache.set(rel, (await exists(full)) ? createHash('sha1').update(await readFile(full)).digest('hex').slice(0, 8) : null);
+  }
+  return hashCache.get(rel);
+}
+async function versionAssets(html) {
+  const re = /(\s(?:href|src|content|data-src|data-poster)=")((?:https?:\/\/[^"\/]+)?)(\/[^"?#]+\.(?:svg|png|jpe?g|webp|avif|mp4|webm|webmanifest|ico))"/g;
+  const jobs = [];
+  html.replace(re, (m, a, host, rel) => { jobs.push(fileHash(rel)); return m; });
+  await Promise.all(jobs);
+  return html.replace(re, (m, a, host, rel) => {
+    const h = hashCache.get(rel);
+    return h ? `${a}${host}${rel}?v=${h}"` : m;
+  });
+}
+
 function minHtml(html) {
   const keep = [];
   html = html.replace(/<(script|style|textarea|pre)\b[\s\S]*?<\/\1>/gi, (m) => `\u0000${keep.push(m) - 1}\u0000`);
@@ -252,7 +274,7 @@ const pages = [
   ['404.html', '404.html'],
 ];
 for (const [from, to] of pages) {
-  const html = minHtml(render(await readFile(src(from), 'utf8'), blocks, data));
+  const html = await versionAssets(minHtml(render(await readFile(src(from), 'utf8'), blocks, data)));
   await writeFile(join(out, to), html);
   console.log(`✓ ${to.padEnd(22)} ${(Buffer.byteLength(html) / 1024).toFixed(1)} Ko`);
 }

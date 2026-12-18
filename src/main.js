@@ -81,7 +81,7 @@
         box.appendChild(f);
         return;
       }
-      if (!src || box.getAttribute('data-missing') === 'true') { showFallback(); return; }
+      if (!src) { showFallback(); return; }
       var v = d.createElement('video');
       v.controls = true;
       v.playsInline = true;

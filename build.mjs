@@ -16,6 +16,8 @@ const src = (p) => join(root, 'src', p);
 const out = join(root, 'dist');
 const pub = join(root, 'public');
 const warnings = [];
+const assetErrors = [];
+const isCI = Boolean(process.env.VERCEL || process.env.CI);
 
 const exists = (p) => access(p).then(() => true, () => false);
 const esc = (s) => String(s ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
@@ -49,16 +51,13 @@ async function renderProjects() {
   const items = [];
   for (const p of config.projects) {
     const v = p.video || {};
-    let missing = false;
-    if (!v.youtubeId && v.src) {
-      missing = !(await exists(join(pub, v.src)));
-      if (missing) warnings.push(`Vidéo « ${p.name} » introuvable : déposez-la dans public${v.src} (le lecteur affiche un message en attendant).`);
-    }
-    if (v.poster && !(await exists(join(pub, v.poster)))) warnings.push(`Image d'aperçu introuvable : public${v.poster}`);
+    // Fichiers référencés dans la config : en production (Vercel/CI), un fichier manquant fait échouer le build
+    if (!v.youtubeId && v.src && !(await exists(join(pub, v.src)))) assetErrors.push(`Vidéo « ${p.name} » introuvable : public${v.src}`);
+    if (v.poster && !(await exists(join(pub, v.poster)))) assetErrors.push(`Image d'aperçu « ${p.name} » introuvable : public${v.poster}`);
     const host = p.url.replace(/^https?:\/\//, '').replace(/\/$/, '');
     items.push(`<li>
 <article class="project reveal">
-  <div class="video" data-video data-title="${esc('Présentation du site ' + p.name)}" data-url="${esc(p.url)}"${v.src ? ` data-src="${esc(v.src)}"` : ''}${v.youtubeId ? ` data-youtube="${esc(v.youtubeId)}"` : ''}${v.poster ? ` data-poster="${esc(v.poster)}"` : ''}${missing ? ' data-missing="true"' : ''}>
+  <div class="video" data-video data-title="${esc('Présentation du site ' + p.name)}" data-url="${esc(p.url)}"${v.src ? ` data-src="${esc(v.src)}"` : ''}${v.youtubeId ? ` data-youtube="${esc(v.youtubeId)}"` : ''}${v.poster ? ` data-poster="${esc(v.poster)}"` : ''}>
     <button class="video-facade" type="button" aria-label="${esc('Lire la vidéo de présentation du site ' + p.name)}">
       ${v.poster ? `<img src="${esc(v.poster)}" alt="" loading="lazy" decoding="async" width="1280" height="720">` : ''}
       <span class="video-play">${playIcon}</span>
@@ -226,9 +225,26 @@ const blocks = {
   addressLine: addr ? `Adresse : ${esc(addr)}<br>` : '',
 };
 
+if (assetErrors.length) {
+  if (isCI) {
+    console.error('\n✗ Build interrompu, fichiers manquants (vérifiez qu\'ils sont bien commités) :');
+    for (const e of assetErrors) console.error('   - ' + e);
+    process.exit(1);
+  }
+  for (const e of assetErrors) warnings.push(e + ' (le lecteur affichera un message en attendant)');
+}
+
 await rm(out, { recursive: true, force: true });
 await mkdir(out, { recursive: true });
 await cp(pub, out, { recursive: true, filter: (f) => !f.endsWith('LISEZMOI.txt') });
+for (const p of config.projects) {
+  for (const f of [p.video?.youtubeId ? null : p.video?.src, p.video?.poster].filter(Boolean)) {
+    if (await exists(join(pub, f))) {
+      if (!(await exists(join(out, f)))) throw new Error(`Copie échouée vers dist${f}`);
+      console.log(`✓ ${('dist' + f).padEnd(22)} copié`);
+    }
+  }
+}
 
 const pages = [
   ['index.html', 'index.html'],

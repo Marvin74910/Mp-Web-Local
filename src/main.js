@@ -144,14 +144,19 @@
       var btn = form.querySelector('[type="submit"]');
       btn.disabled = true;
       setStatus('Envoi en cours…', true);
-      fetch(endpoint, { method: 'POST', body: data, headers: { Accept: 'application/json' } })
+      var payload = {};
+      data.forEach(function (v, k) { payload[k] = v; });
+      fetch(endpoint, { method: 'POST', body: JSON.stringify(payload), headers: { 'Content-Type': 'application/json', Accept: 'application/json' } })
         .then(function (r) {
-          if (!r.ok) throw new Error(r.status);
-          form.reset();
-          setStatus('Merci ! Votre demande est bien partie, je vous rappelle très vite.', true);
+          return r.json().catch(function () { return {}; }).then(function (j) {
+            if (!r.ok || !j.ok) throw new Error(j.error || r.status);
+            form.reset();
+            setStatus('Merci ! Votre demande est bien partie, je vous rappelle très vite.', true);
+          });
         })
-        .catch(function () {
-          setStatus('Oups, l’envoi n’a pas fonctionné. Appelez-moi directement, c’est encore plus rapide !', false);
+        .catch(function (e) {
+          var why = e && /[a-zé]/i.test(e.message) && !/fetch|network/i.test(e.message) ? e.message + ' ' : '';
+          setStatus(why + 'Si besoin, appelez-moi directement au ' + form.getAttribute('data-phone') + ', c’est encore plus rapide !', false);
         })
         .then(function () { btn.disabled = false; });
     });

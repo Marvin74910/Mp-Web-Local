@@ -272,6 +272,8 @@ const pages = [
   ['index.html', 'index.html'],
   ['mentions-legales.html', 'mentions-legales.html'],
   ['404.html', '404.html'],
+  ['merci.html', 'merci.html'],
+  ['erreur-envoi.html', 'erreur-envoi.html'],
 ];
 for (const [from, to] of pages) {
   const html = await versionAssets(minHtml(render(await readFile(src(from), 'utf8'), blocks, data)));

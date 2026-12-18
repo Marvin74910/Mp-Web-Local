@@ -47,10 +47,9 @@ export default {
   sameAs: [],
 
   // --- Formulaire de contact ----------------------------------
-  // Adresse d'envoi du formulaire (Formspree, Web3Forms, Getform…).
-  // Ex. : 'https://formspree.io/f/abcdwxyz'
+  // Envoi par e-mail via Resend : fonction serveur api/contact.js (voir README).
   // Si vide : le formulaire ouvre la messagerie du visiteur, pré-remplie.
-  formEndpoint: '',
+  formEndpoint: '/api/contact',
 
   // --- Réalisations -------------------------------------------
   // Pour ajouter une réalisation, copiez un bloc { ... } et adaptez-le.

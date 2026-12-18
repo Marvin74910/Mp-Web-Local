@@ -178,7 +178,7 @@ function jsonLd() {
     },
   ];
 
-  for (const p of config.projects) {
+  for (const p of config.showRealisations !== false ? config.projects : []) {
     const v = p.video || {};
     if (v.uploadDate && (v.youtubeId || v.src)) {
       const video = {
@@ -232,8 +232,17 @@ function minHtml(html) {
 }
 
 /* ---------- Gabarits ---------- */
+// Blocs conditionnels : <!--if:option--> … <!--else--> … <!--endif:option--> (option = clé booléenne de site.config.mjs)
+function conditionals(tpl, data) {
+  return tpl.replace(/<!--\s*if:(!?)(\w+)\s*-->([\s\S]*?)<!--\s*endif:\2\s*-->/g, (_, not, k, body) => {
+    if (typeof data[k] !== 'boolean') throw new Error(`Option inconnue ou non booléenne : ${k}`);
+    const [yes, no = ''] = body.split(/<!--\s*else\s*-->/);
+    return (Boolean(not) !== data[k]) ? yes : no;
+  });
+}
+
 function render(tpl, blocks, data) {
-  return tpl
+  return conditionals(tpl, data)
     .replace(/\{\{\{(\w+)\}\}\}/g, (_, k) => {
       if (!(k in blocks)) throw new Error(`Bloc inconnu : ${k}`);
       return blocks[k];
@@ -246,7 +255,7 @@ function render(tpl, blocks, data) {
 }
 
 /* ---------- Build ---------- */
-const c = config;
+const c = { ...config, showRealisations: config.showRealisations !== false };
 if (/Prénom NOM/i.test(c.ownerName)) warnings.push('ownerName : indiquez votre nom (mentions légales).');
 if (/X/i.test(c.siret)) warnings.push('siret : numéro SIRET à compléter.');
 if (/^\+33600000000$/.test(c.phone.e164)) warnings.push('phone : numéro de téléphone à compléter.');
@@ -270,7 +279,7 @@ const blocks = {
   footer,
   script: minJs(js),
   jsonld: jsonLd(),
-  projects: await renderProjects(),
+  projects: c.showRealisations ? await renderProjects() : '',
   addressLine: addr ? `Adresse : ${esc(addr)}<br>` : '',
 };
 
@@ -286,7 +295,7 @@ if (assetErrors.length) {
 await rm(out, { recursive: true, force: true });
 await mkdir(out, { recursive: true });
 await cp(pub, out, { recursive: true, filter: (f) => !f.endsWith('LISEZMOI.txt') });
-for (const p of config.projects) {
+for (const p of c.showRealisations ? config.projects : []) {
   for (const f of [p.video?.youtubeId ? null : p.video?.src, p.video?.poster].filter(Boolean)) {
     if (await exists(join(pub, f))) {
       if (!(await exists(join(out, f)))) throw new Error(`Copie échouée vers dist${f}`);
@@ -308,6 +317,7 @@ for (const [from, to] of pages) {
   console.log(`✓ ${to.padEnd(22)} ${(Buffer.byteLength(html) / 1024).toFixed(1)} Ko`);
 }
 
+console.log(`✓ Section « Mes réalisations » : ${c.showRealisations ? 'affichée' : 'masquée (showRealisations: false)'}`);
 const today = new Date().toISOString().slice(0, 10);
 await writeFile(join(out, 'sitemap.xml'), `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">

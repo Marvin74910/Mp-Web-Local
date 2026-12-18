@@ -48,7 +48,7 @@
       <ul>
         <li><a href="#avantages">Ce que j'apporte</a></li>
         <li><a href="#tarifs">Tarifs</a></li>
-        <li><a href="#realisations">Réalisations</a></li>
+        <!--if:showRealisations--><li><a href="#realisations">Réalisations</a></li><!--endif:showRealisations-->
         <li><a href="#etapes">Comment ça marche</a></li>
         <li><a href="#contact">Contact</a></li>
       </ul>
@@ -218,6 +218,7 @@
     </div>
   </section>
 
+  <!--if:showRealisations-->
   <!-- 4. RÉALISATIONS -->
   <section class="section section-cream" id="realisations" aria-labelledby="titre-realisations">
     <div class="container">
@@ -231,9 +232,11 @@
       </ul>
     </div>
   </section>
+  <!--endif:showRealisations-->
 
   <!-- 5. ÉTAPES -->
-  <section class="section" id="etapes" aria-labelledby="titre-etapes">
+  <!-- Alternance des fonds : sans la section Réalisations (crème), « Comment ça marche » passe en crème -->
+  <section class="section<!--if:!showRealisations--> section-cream<!--endif:showRealisations-->" id="etapes" aria-labelledby="titre-etapes">
     <div class="container">
       <header class="section-head reveal">
         <p class="kicker">Comment ça se passe</p>

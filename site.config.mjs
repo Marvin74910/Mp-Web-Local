@@ -71,6 +71,11 @@ export default {
   },
 
   // --- Réalisations -------------------------------------------
+  // Afficher la section « Mes réalisations » sur la page d'accueil ?
+  //   false → section masquée, liens « Réalisations » retirés du menu et du pied de page
+  //   true  → section, liens et données vidéo pour Google réaffichés automatiquement
+  showRealisations: false,
+
   // Pour ajouter une réalisation, copiez un bloc { ... } et adaptez-le.
   projects: [
     {

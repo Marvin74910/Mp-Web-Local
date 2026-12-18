@@ -1,0 +1,251 @@
+#!/usr/bin/env node
+/**
+ * Build statique de MP Web Local — aucune dépendance.
+ *  - injecte la configuration (site.config.mjs) dans les pages
+ *  - inline CSS + JS (une seule requête pour afficher la page)
+ *  - génère les données structurées Schema.org, sitemap.xml et robots.txt
+ *  - sortie dans /dist (servi par Vercel)
+ */
+import { readFile, writeFile, mkdir, rm, cp, access } from 'node:fs/promises';
+import { join, dirname } from 'node:path';
+import { fileURLToPath } from 'node:url';
+import config from './site.config.mjs';
+
+const root = dirname(fileURLToPath(import.meta.url));
+const src = (p) => join(root, 'src', p);
+const out = join(root, 'dist');
+const pub = join(root, 'public');
+const warnings = [];
+
+const exists = (p) => access(p).then(() => true, () => false);
+const esc = (s) => String(s ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+const get = (obj, path) => path.split('.').reduce((o, k) => (o == null ? undefined : o[k]), obj);
+
+/* ---------- Icônes (SVG inline, aucune requête) ---------- */
+const svg = (d, extra = '') => `<svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"${extra}>${d}</svg>`;
+const icons = {
+  icon_phone: svg('<path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/>'),
+  icon_arrow: svg('<path d="M5 12h14M13 6l6 6-6 6"/>'),
+  icon_check: svg('<path d="M20 6 9 17l-5-5"/>', ' stroke-width="2.6"'),
+  icon_search: svg('<circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/>'),
+  icon_mobile: svg('<rect x="6" y="2" width="12" height="20" rx="2.5"/><path d="M11 18h2"/>'),
+  icon_pin: svg('<path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0z"/><circle cx="12" cy="10" r="3"/>'),
+  icon_relax: svg('<path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/>'),
+  icon_hand: svg('<path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.9M16 3.1a4 4 0 0 1 0 7.8"/>'),
+  icon_mail: svg('<rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 6-10 7L2 6"/>'),
+  icon_external: svg('<path d="M15 3h6v6M10 14 21 3M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/>'),
+};
+const logo = '<svg viewBox="0 0 40 40" aria-hidden="true" focusable="false"><rect width="40" height="40" rx="11" fill="#ff7a2f"/><path d="M20 8.5c-5.2 0-9.3 4.1-9.3 9.2 0 6.6 9.3 14.3 9.3 14.3s9.3-7.7 9.3-14.3c0-5.1-4.1-9.2-9.3-9.2z" fill="#0b1526"/><circle cx="20" cy="17.7" r="3.6" fill="#ff7a2f"/></svg>';
+const playIcon = '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false"><path d="M7 4.5v15a1 1 0 0 0 1.5.9l12-7.5a1 1 0 0 0 0-1.7l-12-7.5A1 1 0 0 0 7 4.5z"/></svg>';
+
+/* ---------- Réalisations ---------- */
+async function renderProjects() {
+  const items = [];
+  for (const p of config.projects) {
+    const v = p.video || {};
+    let missing = false;
+    if (!v.youtubeId && v.src) {
+      missing = !(await exists(join(pub, v.src)));
+      if (missing) warnings.push(`Vidéo « ${p.name} » introuvable : déposez-la dans public${v.src} (le lecteur affiche un message en attendant).`);
+    }
+    if (v.poster && !(await exists(join(pub, v.poster)))) warnings.push(`Image d'aperçu introuvable : public${v.poster}`);
+    const host = p.url.replace(/^https?:\/\//, '').replace(/\/$/, '');
+    items.push(`<li>
+<article class="project reveal">
+  <div class="video" data-video data-title="${esc('Présentation du site ' + p.name)}" data-url="${esc(p.url)}"${v.src ? ` data-src="${esc(v.src)}"` : ''}${v.youtubeId ? ` data-youtube="${esc(v.youtubeId)}"` : ''}${v.poster ? ` data-poster="${esc(v.poster)}"` : ''}${missing ? ' data-missing="true"' : ''}>
+    <button class="video-facade" type="button" aria-label="${esc('Lire la vidéo de présentation du site ' + p.name)}">
+      ${v.poster ? `<img src="${esc(v.poster)}" alt="" loading="lazy" decoding="async" width="1280" height="720">` : ''}
+      <span class="video-play">${playIcon}</span>
+      <span class="video-title">${esc(p.name)}</span>
+      <span class="video-hint">Voir la présentation du site en vidéo</span>
+    </button>
+  </div>
+  <div class="project-body">
+    <p class="project-sector">${esc(p.sector)}</p>
+    <h3>${esc(p.name)}</h3>
+    <p class="project-desc">${esc(p.description)}</p>
+    <ul class="tags" role="list">${(p.highlights || []).map((h) => `<li>${icons.icon_check} ${esc(h)}</li>`).join('')}</ul>
+    <a class="btn btn-outline project-link" href="${esc(p.url)}" target="_blank" rel="noopener">Voir le site ${esc(host)} ${icons.icon_external}</a>
+  </div>
+</article>
+</li>`);
+  }
+  return items.join('\n');
+}
+
+/* ---------- Données structurées Schema.org ---------- */
+function jsonLd() {
+  const url = config.siteUrl;
+  const a = config.address;
+  const address = { '@type': 'PostalAddress', addressRegion: a.region, addressCountry: a.country };
+  if (a.street) address.streetAddress = a.street;
+  if (a.postalCode) address.postalCode = a.postalCode;
+  if (a.locality) address.addressLocality = a.locality;
+
+  const area = (name, code, wiki) => ({ '@type': 'AdministrativeArea', name: `${name} (${code})`, sameAs: `https://fr.wikipedia.org/wiki/${wiki}` });
+  const offer = (name, description, price, monthly) => ({
+    '@type': 'Offer',
+    name,
+    description,
+    priceCurrency: 'EUR',
+    price: String(price),
+    priceSpecification: monthly
+      ? { '@type': 'UnitPriceSpecification', price: String(price), priceCurrency: 'EUR', unitCode: 'MON', referenceQuantity: { '@type': 'QuantitativeValue', value: 1, unitCode: 'MON' } }
+      : { '@type': 'PriceSpecification', minPrice: String(price), priceCurrency: 'EUR' },
+    itemOffered: { '@type': 'Service', name, areaServed: ['Haute-Savoie', 'Savoie', 'Ain'] },
+    seller: { '@id': `${url}/#entreprise` },
+  });
+
+  const business = {
+    '@type': ['ProfessionalService', 'LocalBusiness'],
+    '@id': `${url}/#entreprise`,
+    name: config.brand,
+    url: `${url}/`,
+    logo: `${url}/icon-512.png`,
+    image: `${url}/og-image.jpg`,
+    description: 'Création de sites internet clé en main et visibilité sur Google pour artisans, commerçants et garagistes en Haute-Savoie, Savoie et Ain.',
+    telephone: config.phone.e164,
+    email: config.email,
+    priceRange: '39 € – 890 €',
+    currenciesAccepted: 'EUR',
+    address,
+    areaServed: [area('Haute-Savoie', '74', 'Haute-Savoie'), area('Savoie', '73', 'Savoie_(département)'), area('Ain', '01', 'Ain_(département)')],
+    founder: { '@type': 'Person', name: config.ownerName },
+    knowsLanguage: 'fr',
+    slogan: 'Votre site internet clé en main pour attirer plus de clients locaux.',
+    hasOfferCatalog: {
+      '@type': 'OfferCatalog',
+      name: 'Création de site internet et visibilité Google',
+      itemListElement: [
+        offer('Site Vitrine Clé en main', 'Création complète d’un site de 1 à 5 pages, adapté mobile et ordinateur, formulaire de contact, bouton d’appel, optimisation Google locale de base et mise en ligne.', 490, false),
+        offer('Site Pro / Catalogue', 'Site vitrine complet avec pages services détaillées, catalogue de produits ou de véhicules, ou formulaire de devis avancé.', 890, false),
+        offer('Maintenance Essentielle', 'Hébergement, sécurité HTTPS, renouvellement du nom de domaine et petites modifications sur demande.', 39, true),
+        offer('Accompagnement Visibilité Google', 'Maintenance Essentielle + suivi et publications régulières sur la fiche Google Business.', 79, true),
+      ],
+    },
+  };
+  if (config.hours?.schema?.length) {
+    business.openingHoursSpecification = config.hours.schema.map((h) => ({ '@type': 'OpeningHoursSpecification', dayOfWeek: h.days, opens: h.opens, closes: h.closes }));
+  }
+  if (config.sameAs?.length) business.sameAs = config.sameAs;
+
+  const graph = [
+    business,
+    { '@type': 'WebSite', '@id': `${url}/#site`, url: `${url}/`, name: config.brand, inLanguage: 'fr-FR', publisher: { '@id': `${url}/#entreprise` } },
+    {
+      '@type': 'WebPage',
+      '@id': `${url}/#page`,
+      url: `${url}/`,
+      name: 'Création de site internet Haute-Savoie, Savoie, Ain | MP Web Local',
+      isPartOf: { '@id': `${url}/#site` },
+      about: { '@id': `${url}/#entreprise` },
+      inLanguage: 'fr-FR',
+      primaryImageOfPage: { '@type': 'ImageObject', url: `${url}/og-image.jpg`, width: 1200, height: 630 },
+    },
+  ];
+
+  for (const p of config.projects) {
+    const v = p.video || {};
+    if (v.uploadDate && (v.youtubeId || v.src)) {
+      const video = {
+        '@type': 'VideoObject',
+        name: `Présentation du site ${p.name}`,
+        description: `${p.description} Réalisation ${config.brand}.`,
+        thumbnailUrl: v.poster ? `${url}${v.poster}` : (v.youtubeId ? `https://i.ytimg.com/vi/${v.youtubeId}/hqdefault.jpg` : `${url}/og-image.jpg`),
+        uploadDate: v.uploadDate,
+        publisher: { '@id': `${url}/#entreprise` },
+      };
+      if (v.youtubeId) video.embedUrl = `https://www.youtube-nocookie.com/embed/${v.youtubeId}`;
+      else video.contentUrl = `${url}${v.src}`;
+      if (v.duration) video.duration = v.duration;
+      graph.push(video);
+    }
+  }
+  return JSON.stringify({ '@context': 'https://schema.org', '@graph': graph }).replace(/</g, '\\u003c');
+}
+
+/* ---------- Minification légère (sans dépendance) ---------- */
+const minCss = (css) =>
+  css.replace(/\/\*[\s\S]*?\*\//g, '').replace(/\s+/g, ' ').replace(/\s*([{};:,])\s*/g, '$1').replace(/;}/g, '}').trim();
+const minJs = (js) =>
+  js.replace(/\/\*[\s\S]*?\*\//g, '').split('\n').map((l) => l.trim()).filter(Boolean).join('\n');
+function minHtml(html) {
+  const keep = [];
+  html = html.replace(/<(script|style|textarea|pre)\b[\s\S]*?<\/\1>/gi, (m) => `\u0000${keep.push(m) - 1}\u0000`);
+  html = html.replace(/<!--[\s\S]*?-->/g, '').replace(/>\s*\n\s*</g, '><').replace(/\s{2,}/g, ' ');
+  return html.replace(/\u0000(\d+)\u0000/g, (_, i) => keep[+i]).trim();
+}
+
+/* ---------- Gabarits ---------- */
+function render(tpl, blocks, data) {
+  return tpl
+    .replace(/\{\{\{(\w+)\}\}\}/g, (_, k) => {
+      if (!(k in blocks)) throw new Error(`Bloc inconnu : ${k}`);
+      return blocks[k];
+    })
+    .replace(/\{\{([\w.]+)\}\}/g, (_, k) => {
+      const v = get(data, k);
+      if (v === undefined) throw new Error(`Variable inconnue : ${k}`);
+      return esc(v);
+    });
+}
+
+/* ---------- Build ---------- */
+const c = config;
+if (/Prénom NOM/i.test(c.ownerName)) warnings.push('ownerName : indiquez votre nom (mentions légales).');
+if (/X/i.test(c.siret)) warnings.push('siret : numéro SIRET à compléter.');
+if (/^\+33600000000$/.test(c.phone.e164)) warnings.push('phone : numéro de téléphone à compléter.');
+if (!c.address.locality) warnings.push('address.locality : ajouter votre ville renforce le référencement local.');
+if (!c.formEndpoint) warnings.push('formEndpoint vide : le formulaire ouvrira la messagerie du visiteur (voir README).');
+
+const hasEndpoint = Boolean(c.formEndpoint);
+const data = {
+  ...c,
+  siteHost: c.siteUrl.replace(/^https?:\/\//, ''),
+  year: new Date().getFullYear(),
+  formAction: hasEndpoint ? c.formEndpoint : `mailto:${c.email}`,
+};
+const addr = [c.address.street, [c.address.postalCode, c.address.locality].filter(Boolean).join(' ')].filter(Boolean).join(', ');
+
+const [css, js, footerTpl] = await Promise.all([readFile(src('styles.css'), 'utf8'), readFile(src('main.js'), 'utf8'), readFile(src('partials/footer.html'), 'utf8')]);
+const common = { ...icons, logo, styles: minCss(css) };
+const footer = render(footerTpl, common, data);
+const blocks = {
+  ...common,
+  footer,
+  script: minJs(js),
+  jsonld: jsonLd(),
+  projects: await renderProjects(),
+  formEnctype: hasEndpoint ? '' : 'enctype="text/plain"',
+  addressLine: addr ? `Adresse : ${esc(addr)}<br>` : '',
+};
+
+await rm(out, { recursive: true, force: true });
+await mkdir(out, { recursive: true });
+await cp(pub, out, { recursive: true, filter: (f) => !f.endsWith('LISEZMOI.txt') });
+
+const pages = [
+  ['index.html', 'index.html'],
+  ['mentions-legales.html', 'mentions-legales.html'],
+  ['404.html', '404.html'],
+];
+for (const [from, to] of pages) {
+  const html = minHtml(render(await readFile(src(from), 'utf8'), blocks, data));
+  await writeFile(join(out, to), html);
+  console.log(`✓ ${to.padEnd(22)} ${(Buffer.byteLength(html) / 1024).toFixed(1)} Ko`);
+}
+
+const today = new Date().toISOString().slice(0, 10);
+await writeFile(join(out, 'sitemap.xml'), `<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  <url><loc>${c.siteUrl}/</loc><lastmod>${today}</lastmod><changefreq>monthly</changefreq><priority>1.0</priority></url>
+</urlset>
+`);
+await writeFile(join(out, 'robots.txt'), `User-agent: *\nAllow: /\n\nSitemap: ${c.siteUrl}/sitemap.xml\n`);
+console.log('✓ sitemap.xml, robots.txt');
+
+if (warnings.length) {
+  console.log('\n⚠  À compléter :');
+  for (const w of warnings) console.log('   - ' + w);
+}
+console.log('\nBuild terminé → dist/');

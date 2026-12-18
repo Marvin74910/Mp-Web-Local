@@ -1,0 +1,12 @@
+{
+  "name": "mp-web-local",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Site one-page de MP Web Local — création de sites internet en Haute-Savoie, Savoie et Ain.",
+  "type": "module",
+  "scripts": {
+    "build": "node build.mjs",
+    "dev": "node build.mjs && npx --yes serve dist -l 3000"
+  },
+  "engines": { "node": ">=18" }
+}

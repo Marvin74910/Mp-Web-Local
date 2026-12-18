@@ -1,0 +1,3 @@
+Déposez ici vos vidéos de présentation au format MP4 (H.264), idéalement < 15 Mo, 1280x720.
+Nom attendu pour la première réalisation : mp-auto-perfection.mp4
+(modifiable dans site.config.mjs → projects[].video.src)

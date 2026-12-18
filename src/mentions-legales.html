@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Mentions légales & confidentialité | MP Web Local</title>
+<meta name="description" content="Mentions légales et politique de confidentialité du site MP Web Local, création de sites internet en Haute-Savoie, Savoie et Ain.">
+<link rel="canonical" href="{{siteUrl}}/mentions-legales">
+<meta name="robots" content="noindex, follow">
+<meta name="theme-color" content="#0b1526">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<style>{{{styles}}}</style>
+</head>
+<body>
+<a class="skip-link" href="#contenu">Aller au contenu</a>
+<header class="site-header">
+  <div class="container header-inner">
+    <a class="logo" href="/" aria-label="{{brand}} — accueil">
+      {{{logo}}}
+      <span class="logo-text">MP Web <span>Local</span></span>
+    </a>
+    <a class="btn btn-accent btn-sm header-cta is-visible" href="/#contact">Devis gratuit</a>
+  </div>
+</header>
+
+<main id="contenu" class="legal">
+  <div class="container legal-inner">
+    <p class="breadcrumb"><a href="/">Accueil</a> › Mentions légales</p>
+    <h1>Mentions légales & confidentialité</h1>
+
+    <section>
+      <h2>Éditeur du site</h2>
+      <p>
+        Le site <strong>{{siteHost}}</strong> est édité par <strong>{{ownerName}}</strong>, exerçant sous le nom commercial <strong>{{brand}}</strong>.<br>
+        Statut : {{legalStatus}}<br>
+        SIRET : {{siret}}<br>
+        {{{addressLine}}}
+        Téléphone : <a href="tel:{{phone.e164}}">{{phone.display}}</a><br>
+        E-mail : <a href="mailto:{{email}}">{{email}}</a><br>
+        TVA non applicable, art. 293 B du CGI.
+      </p>
+      <p>Directeur de la publication : {{ownerName}}.</p>
+    </section>
+
+    <section>
+      <h2>Hébergement</h2>
+      <p>Vercel Inc., 440 N Barranca Ave #4133, Covina, CA 91723, États-Unis — <a href="https://vercel.com" rel="noopener">vercel.com</a>.</p>
+    </section>
+
+    <section>
+      <h2>Propriété intellectuelle</h2>
+      <p>L'ensemble des contenus de ce site (textes, visuels, logo, mise en page) est la propriété de {{brand}}, sauf mention contraire. Toute reproduction, même partielle, est interdite sans autorisation écrite préalable. Les réalisations présentées restent la propriété de leurs clients respectifs et sont montrées avec leur accord.</p>
+    </section>
+
+    <section id="donnees">
+      <h2>Données personnelles</h2>
+      <p>Les informations envoyées via le formulaire de contact (nom, entreprise, téléphone, message) sont utilisées <strong>uniquement pour répondre à votre demande</strong> et établir un devis. Elles ne sont ni vendues, ni cédées à des tiers.</p>
+      <ul>
+        <li>Responsable du traitement : {{ownerName}} ({{brand}}).</li>
+        <li>Base légale : votre demande de contact (mesures précontractuelles).</li>
+        <li>Durée de conservation : 3 ans maximum après notre dernier échange, sauf relation commerciale en cours.</li>
+        <li>Vos droits : accès, rectification, effacement, opposition et limitation. Pour les exercer, écrivez à <a href="mailto:{{email}}">{{email}}</a>.</li>
+      </ul>
+      <p>En cas de difficulté, vous pouvez adresser une réclamation à la CNIL (<a href="https://www.cnil.fr" rel="noopener">cnil.fr</a>).</p>
+    </section>
+
+    <section>
+      <h2>Cookies</h2>
+      <p>Ce site n'utilise aucun cookie publicitaire ni outil de suivi. Aucun bandeau de consentement n'est donc nécessaire.</p>
+    </section>
+
+    <section>
+      <h2>Tarifs</h2>
+      <p>Les prix affichés sont des prix de départ, nets de taxes (TVA non applicable, art. 293 B du CGI). Chaque projet fait l'objet d'un devis gratuit et personnalisé.</p>
+    </section>
+
+    <p><a class="btn btn-outline" href="/">← Retour à l'accueil</a></p>
+  </div>
+</main>
+
+{{{footer}}}
+</body>
+</html>

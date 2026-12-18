@@ -79,6 +79,34 @@ async function renderProjects() {
   return items.join('\n');
 }
 
+/* ---------- Choix des offres dans le formulaire de devis ---------- */
+function choiceCards(name, list) {
+  return list.map((o) => `<label class="choice">
+  <input type="radio" name="${name}" value="${esc(o.id)}" data-label="${esc(o.label)}" data-price="${esc(o.price)}"${o.requiresSuivi ? ' data-requires-suivi="true"' : ''}>
+  <span class="choice-mark" aria-hidden="true"></span>
+  <span class="choice-body">
+    <span class="choice-head"><span class="choice-title">${esc(o.label)}</span>${o.badge ? `<span class="choice-badge">${esc(o.badge)}</span>` : ''}${o.price ? `<span class="choice-price">${esc(o.price)}</span>` : ''}</span>
+    <span class="choice-desc">${esc(o.desc)}</span>
+  </span>
+</label>`).join('\n');
+}
+function renderOfferChoices() {
+  const { site, suivi } = config.offers;
+  return `<fieldset class="choice-group" id="fs-site">
+  <legend class="choice-legend">Création de votre site <small>paiement unique</small></legend>
+  <div class="choices">${choiceCards('site', site)}</div>
+</fieldset>
+<div class="suivi-wrap is-collapsed" id="suivi-wrap">
+  <div class="suivi-inner">
+    <fieldset class="choice-group" id="fs-suivi" aria-describedby="suivi-error">
+      <legend class="choice-legend"><span data-title-required>Choisissez votre suivi mensuel <small>obligatoire avec la création de site</small></span><span data-title-optional hidden>Suivi mensuel <small>facultatif, sans engagement</small></span></legend>
+      <div class="choices">${choiceCards('suivi', suivi)}</div>
+      <p class="choice-error" id="suivi-error" role="alert"></p>
+    </fieldset>
+  </div>
+</div>`;
+}
+
 /* ---------- Données structurées Schema.org ---------- */
 function jsonLd() {
   const url = config.siteUrl;
@@ -238,6 +266,7 @@ const footer = render(footerTpl, common, data);
 const blocks = {
   ...common,
   heroTopo: (await readFile(src('partials/hero-topo.svg'), 'utf8')).trim(),
+  offerChoices: renderOfferChoices(),
   footer,
   script: minJs(js),
   jsonld: jsonLd(),

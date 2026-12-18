@@ -102,11 +102,50 @@
     });
   });
 
-  /* Bouton d'une offre → message pré-rempli */
-  var msg = d.getElementById('f-message');
-  d.querySelectorAll('[data-offer]').forEach(function (a) {
+  /* Choix des offres : suivi mensuel obligatoire avec une création, récapitulatif, pré-sélection */
+  var offerForm = d.getElementById('contact-form');
+  var suiviWrap = d.getElementById('suivi-wrap');
+  var fsSuivi = d.getElementById('fs-suivi');
+  var suiviError = d.getElementById('suivi-error');
+  var recapText = d.getElementById('recap-text');
+  var checkedIn = function (name) { return offerForm ? offerForm.querySelector('input[name="' + name + '"]:checked') : null; };
+  var suiviRequired = function () { var s = checkedIn('site'); return !!(s && s.getAttribute('data-requires-suivi')); };
+  var updateOffers = function () {
+    if (!offerForm || !suiviWrap) return;
+    var site = checkedIn('site'), suivi = checkedIn('suivi'), req = suiviRequired();
+    // Bloc visible dès qu'un site est choisi (obligatoire) ou si un suivi seul est demandé (facultatif)
+    var show = !!site || !!suivi;
+    suiviWrap.classList.toggle('is-collapsed', !show);
+    suiviWrap.setAttribute('aria-hidden', show ? 'false' : 'true');
+    fsSuivi.querySelector('[data-title-required]').hidden = !req && !!site;
+    fsSuivi.querySelector('[data-title-optional]').hidden = req || !site;
+    fsSuivi.querySelectorAll('input').forEach(function (i) { i.required = req; });
+    if (suivi || !req) {
+      fsSuivi.classList.remove('is-invalid'); suiviError.textContent = '';
+      var st = offerForm.querySelector('.form-status');
+      if (st && st.classList.contains('is-error') && /suivi mensuel/.test(st.textContent)) { st.textContent = ''; st.className = 'form-status'; }
+    }
+    // Récapitulatif en temps réel
+    var parts = [];
+    if (site) {
+      var sp = site.getAttribute('data-price');
+      parts.push(site.value === 'aucun' ? 'Autre demande (sans création de site)' : site.getAttribute('data-label') + (sp ? ' (' + sp + ')' : ''));
+    }
+    if (suivi) parts.push(suivi.getAttribute('data-label') + ' (' + suivi.getAttribute('data-price') + ')');
+    if (recapText) recapText.textContent = parts.length ? parts.join(' + ') : 'aucune offre choisie pour l’instant';
+  };
+  if (offerForm) {
+    offerForm.addEventListener('change', function (e) { if (e.target.name === 'site' || e.target.name === 'suivi') updateOffers(); });
+    offerForm.addEventListener('reset', function () { setTimeout(updateOffers, 0); });
+    updateOffers();
+  }
+  // Boutons de la section Tarifs : défilement vers le formulaire (lien #contact) + offre pré-cochée
+  d.querySelectorAll('[data-pick-site], [data-pick-suivi]').forEach(function (a) {
     a.addEventListener('click', function () {
-      if (msg && !msg.value.trim()) msg.value = 'Bonjour, je suis intéressé(e) par l’offre « ' + a.getAttribute('data-offer') + ' ». ';
+      if (!offerForm) return;
+      var name = a.hasAttribute('data-pick-site') ? 'site' : 'suivi';
+      var input = offerForm.querySelector('input[name="' + name + '"][value="' + a.getAttribute('data-pick-' + name) + '"]');
+      if (input) { input.checked = true; updateOffers(); }
     });
   });
 
@@ -121,7 +160,7 @@
     form.addEventListener('submit', function (e) {
       e.preventDefault();
       var invalid = null;
-      form.querySelectorAll('[required]').forEach(function (f) {
+      form.querySelectorAll('[required]:not([type="radio"])').forEach(function (f) {
         var bad = !f.checkValidity();
         f.setAttribute('aria-invalid', bad ? 'true' : 'false');
         if (bad && !invalid) invalid = f;
@@ -129,6 +168,16 @@
       if (invalid) {
         setStatus(invalid.type === 'tel' && invalid.value ? 'Merci d’indiquer un numéro de téléphone valide.' : 'Merci de remplir votre nom et votre téléphone.', false);
         invalid.focus();
+        return;
+      }
+      if (suiviRequired() && !checkedIn('suivi')) {
+        var msgSuivi = 'Veuillez choisir un suivi mensuel pour accompagner la création de votre site.';
+        fsSuivi.classList.add('is-invalid');
+        suiviError.textContent = msgSuivi;
+        setStatus(msgSuivi, false);
+        fsSuivi.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        var firstSuivi = fsSuivi.querySelector('input');
+        if (firstSuivi) firstSuivi.focus({ preventScroll: true });
         return;
       }
       if (form.elements._gotcha && form.elements._gotcha.value) return;

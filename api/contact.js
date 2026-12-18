@@ -12,6 +12,8 @@
  *  - envoi classique du formulaire → redirection vers /merci (ou /erreur-envoi)
  */
 
+import config from '../site.config.mjs';
+
 const DEFAULT_TO = 'mp.autoperfection74@gmail.com';
 const DEFAULT_FROM = 'MP Web Local <contact@mpweblocal.fr>';
 const ALLOWED_HOSTS = [/^(www\.)?mpweblocal\.fr$/, /^mp-web-local[a-z0-9-]*\.vercel\.app$/, /^localhost(:\d+)?$/];
@@ -79,6 +81,14 @@ export default async function handler(req, res) {
   if (!data.nom || !/^[0-9 +().\-]{10,}$/.test(data.telephone)) {
     return reply(400, { ok: false, error: 'Merci d’indiquer votre nom et un numéro de téléphone valide.' });
   }
+  // Offres choisies (identifiants vérifiés contre la configuration du site)
+  const site = config.offers.site.find((o) => o.id === clean(body.site, 40)) || null;
+  const suivi = config.offers.suivi.find((o) => o.id === clean(body.suivi, 40)) || null;
+  if (site && site.requiresSuivi && !suivi) {
+    return reply(400, { ok: false, error: 'Veuillez choisir un suivi mensuel pour accompagner la création de votre site.' });
+  }
+  const offerTxt = (o) => (o ? `${o.label}${o.price ? ` (${o.price})` : ''}` : '—');
+  const selection = [site && site.id !== 'aucun' ? offerTxt(site) : null, suivi ? offerTxt(suivi) : null].filter(Boolean).join(' + ');
 
   const apiKey = process.env.RESEND_API_KEY;
   if (!apiKey) {
@@ -89,8 +99,8 @@ export default async function handler(req, res) {
   const from = process.env.CONTACT_FROM_EMAIL || DEFAULT_FROM;
 
   const telHref = data.telephone.replace(/[^\d+]/g, '');
-  const subject = `Nouvelle demande de devis – ${data.entreprise || data.nom}`;
-  const rows = [['Nom', esc(data.nom)], ['Entreprise', esc(data.entreprise || '—')], ['Téléphone', `<a href="tel:${esc(telHref)}">${esc(data.telephone)}</a>`]];
+  const subject = `Nouvelle demande de devis – ${data.entreprise || data.nom}${selection ? ` – ${selection}` : ''}`;
+  const rows = [['Nom', esc(data.nom)], ['Entreprise', esc(data.entreprise || '—')], ['Téléphone', `<a href="tel:${esc(telHref)}">${esc(data.telephone)}</a>`], ['Création', esc(site ? offerTxt(site) : 'non précisé')], ['Suivi mensuel', esc(suivi ? offerTxt(suivi) : 'aucun')]];
   const html = `<div style="font-family:Arial,sans-serif;font-size:15px;color:#0B111E;max-width:560px">
   <h2 style="margin:0 0 16px;color:#0B111E">Nouvelle demande depuis mpweblocal.fr</h2>
   <table style="border-collapse:collapse;width:100%">${rows.map(([k, v]) => `<tr><td style="padding:8px 12px 8px 0;color:#64748b;width:120px;vertical-align:top">${k}</td><td style="padding:8px 0;font-weight:bold">${v}</td></tr>`).join('')}</table>
@@ -98,7 +108,7 @@ export default async function handler(req, res) {
   <p style="white-space:pre-wrap;margin:0;padding:12px 14px;background:#F8F6F1;border-left:3px solid #E8B87D">${esc(data.message || '(aucun message)')}</p>
   <p style="margin-top:20px;font-size:12px;color:#94a3b8">Envoyé le ${new Date().toLocaleString('fr-FR', { timeZone: 'Europe/Paris' })} depuis le formulaire du site.</p>
 </div>`;
-  const text = `Nouvelle demande depuis mpweblocal.fr\n\nNom : ${data.nom}\nEntreprise : ${data.entreprise || '—'}\nTéléphone : ${data.telephone}\n\nMessage :\n${data.message || '(aucun message)'}\n`;
+  const text = `Nouvelle demande depuis mpweblocal.fr\n\nNom : ${data.nom}\nEntreprise : ${data.entreprise || '—'}\nTéléphone : ${data.telephone}\nCréation : ${site ? offerTxt(site) : 'non précisé'}\nSuivi mensuel : ${suivi ? offerTxt(suivi) : 'aucun'}\n\nMessage :\n${data.message || '(aucun message)'}\n`;
 
   try {
     const r = await fetch('https://api.resend.com/emails', {

@@ -50,6 +50,26 @@ export default {
   // Envoi par e-mail via Resend : fonction serveur api/contact.js (voir README).
   formEndpoint: '/api/contact',
 
+  // --- Offres proposées dans le formulaire de devis --------------
+  // Utilisées par le formulaire (cartes à cocher) ET par l'e-mail envoyé (api/contact.js).
+  // `requiresSuivi: true` : un suivi mensuel est obligatoire avec cette création.
+  offers: {
+    site: [
+      { id: 'vitrine', label: 'Site Vitrine Clé en main', price: 'dès 490 €', requiresSuivi: true,
+        desc: '1 à 5 pages, design mobile & ordinateur, formulaire et bouton d’appel, optimisation Google locale, mise en ligne' },
+      { id: 'pro', label: 'Site Pro / Catalogue', price: 'dès 890 €', requiresSuivi: true,
+        desc: 'Tout de la Vitrine + pages services détaillées, catalogue produits / véhicules ou devis avancé' },
+      { id: 'aucun', label: 'Aucun site / Autre demande', price: '', requiresSuivi: false,
+        desc: 'Uniquement un suivi mensuel, ou une simple question' },
+    ],
+    suivi: [
+      { id: 'essentielle', label: 'Maintenance Essentielle', price: '39 €/mois',
+        desc: 'Hébergement, sécurité HTTPS, nom de domaine, petites modifications (horaires, textes, photos)' },
+      { id: 'visibilite', label: 'Accompagnement Visibilité Google', price: '79 €/mois', badge: 'Conseillé',
+        desc: 'Tout de l’Essentielle + suivi de votre fiche Google Business et publications régulières' },
+    ],
+  },
+
   // --- Réalisations -------------------------------------------
   // Pour ajouter une réalisation, copiez un bloc { ... } et adaptez-le.
   projects: [

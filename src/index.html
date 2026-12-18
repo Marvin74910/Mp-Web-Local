@@ -154,7 +154,7 @@
       <header class="section-head reveal">
         <p class="kicker">Tarifs transparents</p>
         <h2 id="titre-tarifs">Prix d'un site internet : des tarifs clairs, sans surprise</h2>
-        <p class="lead">Un prix de départ pour la création de votre site, puis un suivi mensuel si vous voulez que je m'occupe de tout.</p>
+        <p class="lead">Un prix de départ pour la création de votre site, accompagné d'un suivi mensuel sans engagement pour qu'il reste en ligne, sécurisé et performant.</p>
       </header>
 
       <h3 class="pricing-group-title reveal"><span>1</span> Création de votre site <small>paiement unique</small></h3>
@@ -170,7 +170,7 @@
             <li>{{{icon_check}}} Optimisation Google locale de base</li>
             <li>{{{icon_check}}} Mise en ligne</li>
           </ul>
-          <a class="btn btn-outline btn-block" href="#contact" data-offer="Site Vitrine Clé en main">Demander un devis</a>
+          <a class="btn btn-outline btn-block" href="#contact" data-pick-site="vitrine">Demander un devis</a>
         </article>
         <article class="price-card reveal">
           <h4>Site Pro / Catalogue</h4>
@@ -182,7 +182,7 @@
             <li>{{{icon_check}}} Catalogue de produits ou de véhicules</li>
             <li>{{{icon_check}}} Ou formulaire de devis avancé</li>
           </ul>
-          <a class="btn btn-outline btn-block" href="#contact" data-offer="Site Pro / Catalogue">Demander un devis</a>
+          <a class="btn btn-outline btn-block" href="#contact" data-pick-site="pro">Demander un devis</a>
         </article>
       </div>
 
@@ -198,7 +198,7 @@
             <li>{{{icon_check}}} Renouvellement du nom de domaine</li>
             <li>{{{icon_check}}} Petites modifications sur demande (horaires, textes, photos)</li>
           </ul>
-          <a class="btn btn-outline btn-block" href="#contact" data-offer="Maintenance Essentielle">Choisir cette formule</a>
+          <a class="btn btn-outline btn-block" href="#contact" data-pick-suivi="essentielle">Choisir cette formule</a>
         </article>
         <article class="price-card is-featured reveal">
           <p class="badge">Conseillé</p>
@@ -211,7 +211,7 @@
             <li>{{{icon_check}}} Publications régulières sur votre fiche</li>
             <li>{{{icon_check}}} Pour être choisi avant vos concurrents du secteur</li>
           </ul>
-          <a class="btn btn-accent btn-block" href="#contact" data-offer="Accompagnement Visibilité Google">Choisir cette formule</a>
+          <a class="btn btn-accent btn-block" href="#contact" data-pick-suivi="visibilite">Choisir cette formule</a>
         </article>
       </div>
       <p class="pricing-note reveal">Prix nets — {{vatMention}}. Devis gratuit et sans engagement.</p>
@@ -306,6 +306,7 @@
             <label for="f-tel">Téléphone <span aria-hidden="true">*</span></label>
             <input id="f-tel" name="telephone" type="tel" autocomplete="tel" inputmode="tel" required pattern="[0-9 +().\-]{10,}">
           </div>
+          {{{offerChoices}}}
           <div class="field">
             <label for="f-message">Message</label>
             <textarea id="f-message" name="message" rows="4" placeholder="Votre métier, votre ville, ce dont vous avez besoin…"></textarea>
@@ -314,6 +315,8 @@
             <label for="f-site">Ne pas remplir</label>
             <input id="f-site" name="_gotcha" type="text" tabindex="-1" autocomplete="off">
           </div>
+          <div class="recap" id="recap" aria-live="polite"><span class="recap-label">Votre sélection :</span> <span class="recap-text" id="recap-text">aucune offre choisie pour l'instant</span></div>
+          <p class="form-note">Prix nets — {{vatMention}}. Devis gratuit et sans engagement.</p>
           <button class="btn btn-accent btn-lg btn-block" type="submit">Envoyer ma demande {{{icon_arrow}}}</button>
           <p class="form-status" role="status" aria-live="polite"></p>
           <p class="form-legal">Vos informations servent uniquement à vous recontacter. <a href="/mentions-legales#donnees">En savoir plus</a>.</p>

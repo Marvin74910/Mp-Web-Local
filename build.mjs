@@ -237,6 +237,7 @@ const common = { ...icons, logo, sprite, styles: minCss(css) };
 const footer = render(footerTpl, common, data);
 const blocks = {
   ...common,
+  heroTopo: (await readFile(src('partials/hero-topo.svg'), 'utf8')).trim(),
   footer,
   script: minJs(js),
   jsonld: jsonLd(),

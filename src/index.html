@@ -8,7 +8,7 @@
 <link rel="canonical" href="{{siteUrl}}/">
 <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
 <meta name="author" content="{{brand}}">
-<meta name="theme-color" content="#0b1526">
+<meta name="theme-color" content="#080C14">
 <meta name="format-detection" content="telephone=no">
 <meta name="geo.region" content="FR-74">
 <meta name="geo.placename" content="Haute-Savoie, Savoie, Ain">
@@ -26,7 +26,7 @@
 <meta name="twitter:card" content="summary_large_image">
 
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
-<link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="icon" href="/favicon-48.png" sizes="48x48" type="image/png">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="manifest" href="/site.webmanifest">
 
@@ -35,13 +35,14 @@
 <script type="application/ld+json">{{{jsonld}}}</script>
 </head>
 <body>
+{{{sprite}}}
 <a class="skip-link" href="#contenu">Aller au contenu</a>
 
 <header class="site-header" id="haut">
   <div class="container header-inner">
     <a class="logo" href="#haut" aria-label="{{brand}} — retour en haut de page">
       {{{logo}}}
-      <span class="logo-text">MP Web <span>Local</span></span>
+      <span class="logo-text">Web <span>Local</span></span>
     </a>
     <nav class="main-nav" id="menu" aria-label="Navigation principale">
       <ul>
@@ -102,6 +103,15 @@
         </div>
       </div>
     </div>
+    <svg class="hero-mountains" viewBox="0 0 1440 200" preserveAspectRatio="none" aria-hidden="true" focusable="false">
+      <defs>
+        <linearGradient id="ridge-far" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1E2838"/><stop offset="1" stop-color="#0B111E"/></linearGradient>
+        <linearGradient id="ridge-line" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#E8B87D" stop-opacity="0"/><stop offset=".5" stop-color="#F5D6A1" stop-opacity=".55"/><stop offset="1" stop-color="#E8B87D" stop-opacity="0"/></linearGradient>
+      </defs>
+      <path d="M0 200V128l110-52 70 34 120-80 90 58 80-30 110 70 120-96 100 64 70-28 130 74 120-90 110 60 80-36 130 70V200z" fill="url(#ridge-far)" opacity=".85"/>
+      <path d="M0 128l110-52 70 34 120-80 90 58 80-30 110 70 120-96 100 64 70-28 130 74 120-90 110 60 80-36 130 70" fill="none" stroke="url(#ridge-line)" stroke-width="1.5" vector-effect="non-scaling-stroke"/>
+      <path d="M0 200v-36l150-40 120 30 160-62 140 54 130-30 170 58 150-64 140 46 120-26 160 44V200z" fill="#F8F6F1"/>
+    </svg>
   </section>
 
   <!-- 2. CE QUE JE VOUS APPORTE -->
@@ -217,7 +227,7 @@
           <a class="btn btn-accent btn-block" href="#contact" data-offer="Accompagnement Visibilité Google">Choisir cette formule</a>
         </article>
       </div>
-      <p class="pricing-note reveal">Prix nets — TVA non applicable, art. 293 B du CGI. Devis gratuit et sans engagement.</p>
+      <p class="pricing-note reveal">Prix nets — {{vatMention}}. Devis gratuit et sans engagement.</p>
     </div>
   </section>
 
@@ -255,12 +265,12 @@
       <div class="contact-info reveal">
         <p class="kicker">Zone d'intervention & contact</p>
         <h2 id="titre-contact">Création de site internet en Haute-Savoie, Savoie et Ain</h2>
-        <p class="lead">J'accompagne les artisans, commerçants et garagistes de <strong>Haute-Savoie (74)</strong>, <strong>Savoie (73)</strong> et de l'<strong>Ain (01)</strong>. Réponse rapide, devis gratuit.</p>
+        <p class="lead">J'accompagne les artisans, commerçants et garagistes de <strong>Haute-Savoie (74)</strong>, <strong>Savoie (73)</strong> et de l'<strong>Ain (01)</strong>. Basé à Saint-Germain-sur-Rhône (74910), je me déplace dans les trois départements. Réponse rapide, devis gratuit.</p>
 
         <div class="zones">
           <div class="zone">
             <h3><span>74</span> Haute-Savoie</h3>
-            <p>Annecy, Annemasse, Thonon-les-Bains, Évian, Cluses, Sallanches, Bonneville, La Roche-sur-Foron, Rumilly…</p>
+            <p>Saint-Germain-sur-Rhône, Seyssel, Frangy, Annecy, Annemasse, Thonon-les-Bains, Cluses, Sallanches, La Roche-sur-Foron, Rumilly…</p>
           </div>
           <div class="zone">
             <h3><span>73</span> Savoie</h3>

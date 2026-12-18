@@ -11,12 +11,12 @@ Site one-page ultra léger (HTML/CSS/JS pur, **aucune dépendance**), pensé mob
 
 Tout se règle dans **`site.config.mjs`** :
 
+Coordonnées déjà renseignées : Marvin Pretotto, EI (micro-entreprise), SIRET 989 685 102 00018, Saint-Germain-sur-Rhône (74910), 06 43 40 02 12, contact@mpweblocal.fr.
+
+Reste éventuellement à régler :
+
 | Champ | À faire |
 |---|---|
-| `ownerName` | Votre nom (mentions légales) |
-| `siret` | Votre numéro SIRET |
-| `phone.display` / `phone.e164` | Votre numéro (ex. `06 12 34 56 78` / `+33612345678`) |
-| `address.locality` / `postalCode` | Votre ville : renforce fortement le référencement local |
 | `hours` | Vos horaires de disponibilité |
 | `sameAs` | Lien de votre fiche Google Business, réseaux sociaux |
 | `formEndpoint` | Adresse d'envoi du formulaire (voir ci-dessous) |
@@ -58,6 +58,12 @@ npm run dev          # build + aperçu sur http://localhost:3000
    - [Google Search Console](https://search.google.com/search-console) : ajoutez le domaine et envoyez `https://mpweblocal.fr/sitemap.xml`.
    - Créez/complétez votre **fiche Google Business** (catégorie « Concepteur de sites Web »), avec le lien vers le site, puis ajoutez ce lien dans `sameAs`.
    - Vérifiez les données structurées avec le [test des résultats enrichis](https://search.google.com/test/rich-results).
+
+## Identité visuelle
+
+- Logo vectoriel (MP + montagne, argent et or) : `src/partials/logo-mark.svg` (utilisé dans l'en-tête et le pied de page) et `public/logo-mark.svg`.
+- Icônes : `public/favicon.svg`, `favicon-32/48.png`, `apple-touch-icon.png`, `icon-192/512.png` ; image de partage `public/og-image.jpg`.
+- Palette (variables en tête de `src/styles.css`) : noir bleuté `#080C14` / `#0B111E`, or champagne `#F5D6A1` → `#E8B87D` → `#D4A366`, argent `#CBD5E1`.
 
 ## Structure
 

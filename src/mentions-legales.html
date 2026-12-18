@@ -7,19 +7,20 @@
 <meta name="description" content="Mentions légales et politique de confidentialité du site MP Web Local, création de sites internet en Haute-Savoie, Savoie et Ain.">
 <link rel="canonical" href="{{siteUrl}}/mentions-legales">
 <meta name="robots" content="noindex, follow">
-<meta name="theme-color" content="#0b1526">
+<meta name="theme-color" content="#080C14">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
-<link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="icon" href="/favicon-48.png" sizes="48x48" type="image/png">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <style>{{{styles}}}</style>
 </head>
 <body>
+{{{sprite}}}
 <a class="skip-link" href="#contenu">Aller au contenu</a>
 <header class="site-header">
   <div class="container header-inner">
     <a class="logo" href="/" aria-label="{{brand}} — accueil">
       {{{logo}}}
-      <span class="logo-text">MP Web <span>Local</span></span>
+      <span class="logo-text">Web <span>Local</span></span>
     </a>
     <a class="btn btn-accent btn-sm header-cta is-visible" href="/#contact">Devis gratuit</a>
   </div>
@@ -39,14 +40,14 @@
         {{{addressLine}}}
         Téléphone : <a href="tel:{{phone.e164}}">{{phone.display}}</a><br>
         E-mail : <a href="mailto:{{email}}">{{email}}</a><br>
-        TVA non applicable, art. 293 B du CGI.
+        {{vatMention}}.
       </p>
-      <p>Directeur de la publication : {{ownerName}}.</p>
+      <p>Directeur de la publication : {{ownerName}}.<br>Zone d'intervention : Haute-Savoie (74), Savoie (73) et Ain (01).</p>
     </section>
 
     <section>
       <h2>Hébergement</h2>
-      <p>Vercel Inc., 440 N Barranca Ave #4133, Covina, CA 91723, États-Unis — <a href="https://vercel.com" rel="noopener">vercel.com</a>.</p>
+      <p>Vercel Inc., 440 N Barranca Ave #4133, Covina, CA 91723, USA — <a href="https://vercel.com" rel="noopener">vercel.com</a>.</p>
     </section>
 
     <section>
@@ -73,7 +74,7 @@
 
     <section>
       <h2>Tarifs</h2>
-      <p>Les prix affichés sont des prix de départ, nets de taxes (TVA non applicable, art. 293 B du CGI). Chaque projet fait l'objet d'un devis gratuit et personnalisé.</p>
+      <p>Les prix affichés sont des prix de départ, nets de taxes ({{vatMention}}). Chaque projet fait l'objet d'un devis gratuit et personnalisé.</p>
     </section>
 
     <p><a class="btn btn-outline" href="/">← Retour à l'accueil</a></p>

@@ -4,8 +4,8 @@
  * ============================================================
  *  C'est le SEUL fichier à modifier pour mettre à jour vos
  *  coordonnées, votre SIRET ou ajouter une réalisation.
- *  Les valeurs marquées « À COMPLÉTER » sont signalées par un
- *  avertissement à chaque build (`npm run build`).
+ *  Ce qui reste à compléter est signalé par un avertissement
+ *  à chaque build (`npm run build`).
  * ============================================================
  */
 export default {
@@ -13,14 +13,15 @@ export default {
   brand: 'MP Web Local',
 
   // --- Identité légale (mentions légales) ---------------------
-  ownerName: 'Prénom NOM', // À COMPLÉTER : votre nom (entrepreneur individuel)
+  vatMention: 'TVA non applicable, art. 293 B du CGI',
+  ownerName: 'Marvin Pretotto',
   legalStatus: 'Entrepreneur individuel (micro-entreprise)',
-  siret: 'XXX XXX XXX XXXXX', // À COMPLÉTER : votre numéro SIRET (14 chiffres)
+  siret: '989 685 102 00018',
 
   // --- Coordonnées --------------------------------------------
   phone: {
-    display: '06 00 00 00 00', // À COMPLÉTER : affichage du numéro
-    e164: '+33600000000', // À COMPLÉTER : même numéro au format international (lien d'appel)
+    display: '06 43 40 02 12',
+    e164: '+33643400212', // même numéro au format international (liens d'appel)
   },
   email: 'contact@mpweblocal.fr',
 
@@ -28,8 +29,8 @@ export default {
   // La ville et le code postal aident beaucoup le référencement local.
   address: {
     street: '',
-    postalCode: '', // ex. '74000'
-    locality: '', // ex. 'Annecy'
+    postalCode: '74910',
+    locality: 'Saint-Germain-sur-Rhône',
     region: 'Auvergne-Rhône-Alpes',
     country: 'FR',
   },

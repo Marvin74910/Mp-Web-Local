@@ -35,7 +35,13 @@ const icons = {
   icon_mail: svg('<rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 6-10 7L2 6"/>'),
   icon_external: svg('<path d="M15 3h6v6M10 14 21 3M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/>'),
 };
-const logo = '<svg viewBox="0 0 40 40" aria-hidden="true" focusable="false"><rect width="40" height="40" rx="11" fill="#ff7a2f"/><path d="M20 8.5c-5.2 0-9.3 4.1-9.3 9.2 0 6.6 9.3 14.3 9.3 14.3s9.3-7.7 9.3-14.3c0-5.1-4.1-9.2-9.3-9.2z" fill="#0b1526"/><circle cx="20" cy="17.7" r="3.6" fill="#ff7a2f"/></svg>';
+/* Logo vectoriel (MP + montagne), défini une fois par page puis réutilisé */
+const logoSrc = await readFile(join(root, 'src', 'partials', 'logo-mark.svg'), 'utf8');
+const logoViewBox = logoSrc.match(/viewBox ([\d. ]+)/)[1].trim();
+const logoDefs = logoSrc.match(/<defs>[\s\S]*?<\/defs>/)[0];
+const logoShape = logoSrc.match(/<g id="mpwl-shape">([\s\S]*?)<\/g>/)[1];
+const sprite = `<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">${logoDefs}<symbol id="mpwl-mark" viewBox="${logoViewBox}">${logoShape}</symbol></svg>`;
+const logo = `<svg class="logo-mark" viewBox="${logoViewBox}" aria-hidden="true" focusable="false"><use href="#mpwl-mark"/></svg>`;
 const playIcon = '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false"><path d="M7 4.5v15a1 1 0 0 0 1.5.9l12-7.5a1 1 0 0 0 0-1.7l-12-7.5A1 1 0 0 0 7 4.5z"/></svg>';
 
 /* ---------- Réalisations ---------- */
@@ -101,7 +107,7 @@ function jsonLd() {
     '@id': `${url}/#entreprise`,
     name: config.brand,
     url: `${url}/`,
-    logo: `${url}/icon-512.png`,
+    logo: { '@type': 'ImageObject', url: `${url}/icon-512.png`, width: 512, height: 512 },
     image: `${url}/og-image.jpg`,
     description: 'Création de sites internet clé en main et visibilité sur Google pour artisans, commerçants et garagistes en Haute-Savoie, Savoie et Ain.',
     telephone: config.phone.e164,
@@ -208,7 +214,7 @@ const data = {
 const addr = [c.address.street, [c.address.postalCode, c.address.locality].filter(Boolean).join(' ')].filter(Boolean).join(', ');
 
 const [css, js, footerTpl] = await Promise.all([readFile(src('styles.css'), 'utf8'), readFile(src('main.js'), 'utf8'), readFile(src('partials/footer.html'), 'utf8')]);
-const common = { ...icons, logo, styles: minCss(css) };
+const common = { ...icons, logo, sprite, styles: minCss(css) };
 const footer = render(footerTpl, common, data);
 const blocks = {
   ...common,

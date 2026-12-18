@@ -48,7 +48,6 @@ export default {
 
   // --- Formulaire de contact ----------------------------------
   // Envoi par e-mail via Resend : fonction serveur api/contact.js (voir README).
-  // Si vide : le formulaire ouvre la messagerie du visiteur, pré-remplie.
   formEndpoint: '/api/contact',
 
   // --- Réalisations -------------------------------------------

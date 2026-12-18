@@ -134,13 +134,8 @@
       if (form.elements._gotcha && form.elements._gotcha.value) return;
 
       var data = new FormData(form);
-      var endpoint = form.getAttribute('data-endpoint');
-      if (!endpoint) {
-        var body = 'Nom : ' + data.get('nom') + '\nEntreprise : ' + (data.get('entreprise') || '-') + '\nTéléphone : ' + data.get('telephone') + '\n\n' + (data.get('message') || '');
-        window.location.href = 'mailto:' + form.getAttribute('data-email') + '?subject=' + encodeURIComponent('Demande de devis – ' + (data.get('entreprise') || data.get('nom'))) + '&body=' + encodeURIComponent(body);
-        setStatus('Votre messagerie s’ouvre pour envoyer la demande. Sinon, appelez-moi directement !', true);
-        return;
-      }
+      // Envoi toujours vers la fonction serveur (Resend) : jamais de mailto
+      var endpoint = form.getAttribute('action') || '/api/contact';
       var btn = form.querySelector('[type="submit"]');
       btn.disabled = true;
       setStatus('Envoi en cours…', true);

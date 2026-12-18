@@ -223,14 +223,12 @@ if (/Prénom NOM/i.test(c.ownerName)) warnings.push('ownerName : indiquez votre 
 if (/X/i.test(c.siret)) warnings.push('siret : numéro SIRET à compléter.');
 if (/^\+33600000000$/.test(c.phone.e164)) warnings.push('phone : numéro de téléphone à compléter.');
 if (!c.address.locality) warnings.push('address.locality : ajouter votre ville renforce le référencement local.');
-if (!c.formEndpoint) warnings.push('formEndpoint vide : le formulaire ouvrira la messagerie du visiteur (voir README).');
 
-const hasEndpoint = Boolean(c.formEndpoint);
 const data = {
   ...c,
   siteHost: c.siteUrl.replace(/^https?:\/\//, ''),
   year: new Date().getFullYear(),
-  formAction: hasEndpoint ? c.formEndpoint : `mailto:${c.email}`,
+  formAction: c.formEndpoint || '/api/contact',
 };
 const addr = [c.address.street, [c.address.postalCode, c.address.locality].filter(Boolean).join(' ')].filter(Boolean).join(', ');
 
@@ -243,7 +241,6 @@ const blocks = {
   script: minJs(js),
   jsonld: jsonLd(),
   projects: await renderProjects(),
-  formEnctype: hasEndpoint ? '' : 'enctype="text/plain"',
   addressLine: addr ? `Adresse : ${esc(addr)}<br>` : '',
 };
 

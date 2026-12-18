@@ -19,7 +19,6 @@ Reste éventuellement à régler :
 |---|---|
 | `hours` | Vos horaires de disponibilité |
 | `sameAs` | Lien de votre fiche Google Business, réseaux sociaux |
-| `formEndpoint` | Adresse d'envoi du formulaire (voir ci-dessous) |
 
 Chaque build affiche la liste de ce qui reste à compléter.
 

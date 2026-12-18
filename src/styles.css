@@ -28,7 +28,11 @@
   --header-h:68px;
 }
 *,*::before,*::after{box-sizing:border-box}
-html{-webkit-text-size-adjust:100%;scroll-behavior:smooth;scroll-padding-top:calc(var(--header-h) + 12px)}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+/* Ancres : compense l'en-tête fixe (même hauteur sur mobile et ordinateur, --header-h) */
+section[id]{scroll-margin-top:var(--header-h)}
+#contact{scroll-margin-top:calc(var(--header-h) + 16px)}
+.js #contact.reveal{transform:none} /* fondu seul : position exacte dès le calcul du défilement */
 body{margin:0;font-family:var(--font);font-size:1.0625rem;line-height:1.6;color:var(--navy-900);background:var(--white);-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
 img,svg,video{display:block;max-width:100%}
 a{color:inherit}

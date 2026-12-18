@@ -47,8 +47,8 @@
     <nav class="main-nav" id="menu" aria-label="Navigation principale">
       <ul>
         <li><a href="#avantages">Ce que j'apporte</a></li>
-        <li><a href="#realisations">Réalisations</a></li>
         <li><a href="#tarifs">Tarifs</a></li>
+        <li><a href="#realisations">Réalisations</a></li>
         <li><a href="#etapes">Comment ça marche</a></li>
         <li><a href="#contact">Contact</a></li>
       </ul>
@@ -147,22 +147,8 @@
     </div>
   </section>
 
-  <!-- 3. RÉALISATIONS -->
-  <section class="section" id="realisations" aria-labelledby="titre-realisations">
-    <div class="container">
-      <header class="section-head reveal">
-        <p class="kicker">Mes réalisations</p>
-        <h2 id="titre-realisations">Des sites concrets, pour des pros d'ici</h2>
-        <p class="lead">Regardez le rendu en un clic : rapide, clair, et pensé pour faire venir des clients.</p>
-      </header>
-      <ul class="projects" role="list">
-{{{projects}}}
-      </ul>
-    </div>
-  </section>
-
-  <!-- 4. TARIFS -->
-  <section class="section section-cream" id="tarifs" aria-labelledby="titre-tarifs">
+  <!-- 3. TARIFS -->
+  <section class="section" id="tarifs" aria-labelledby="titre-tarifs">
     <div class="container">
       <header class="section-head reveal">
         <p class="kicker">Tarifs transparents</p>
@@ -231,6 +217,20 @@
     </div>
   </section>
 
+  <!-- 4. RÉALISATIONS -->
+  <section class="section section-cream" id="realisations" aria-labelledby="titre-realisations">
+    <div class="container">
+      <header class="section-head reveal">
+        <p class="kicker">Mes réalisations</p>
+        <h2 id="titre-realisations">Des sites concrets, pour des pros d'ici</h2>
+        <p class="lead">Regardez le rendu en un clic : rapide, clair, et pensé pour faire venir des clients.</p>
+      </header>
+      <ul class="projects" role="list">
+{{{projects}}}
+      </ul>
+    </div>
+  </section>
+
   <!-- 5. ÉTAPES -->
   <section class="section" id="etapes" aria-labelledby="titre-etapes">
     <div class="container">
@@ -260,7 +260,7 @@
   </section>
 
   <!-- 6. ZONE & CONTACT -->
-  <section class="section section-navy" id="contact" aria-labelledby="titre-contact">
+  <section class="section section-navy" id="zone-contact" aria-labelledby="titre-contact">
     <div class="container contact-grid">
       <div class="contact-info reveal">
         <p class="kicker">Zone d'intervention & contact</p>
@@ -289,7 +289,7 @@
         </div>
       </div>
 
-      <div class="form-card reveal">
+      <div class="form-card reveal" id="contact">
         <h3>Demande de devis gratuit</h3>
         <p class="form-intro">Laissez-moi vos coordonnées, je vous rappelle rapidement.</p>
         <form class="contact-form" id="contact-form" action="{{formAction}}" method="post" data-phone="{{phone.display}}" novalidate>

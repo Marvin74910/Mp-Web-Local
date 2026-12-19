@@ -47,15 +47,24 @@ button,input,textarea{font:inherit;color:inherit}
 .ico{width:1.15em;height:1.15em;flex:none}
 
 /* ---------- Boutons ---------- */
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:.55em;min-height:48px;padding:.75em 1.35em;border-radius:999px;border:2px solid transparent;font-weight:700;font-size:1rem;line-height:1.2;text-decoration:none;cursor:pointer;transition:transform .2s var(--ease),background-color .2s,box-shadow .2s,border-color .2s,color .2s;-webkit-tap-highlight-color:transparent}
-.btn:active{transform:translateY(1px) scale(.99)}
-.btn-accent{background:var(--gold-grad);color:var(--accent-ink);box-shadow:0 6px 18px rgba(232,184,125,.35)}
-.btn-accent:hover{filter:brightness(1.07);transform:translateY(-2px);box-shadow:0 10px 26px rgba(232,184,125,.45)}
+.btn{position:relative;display:inline-flex;align-items:center;justify-content:center;gap:.55em;min-height:48px;padding:.75em 1.35em;border-radius:999px;border:2px solid transparent;font-weight:700;font-size:1rem;line-height:1.2;text-decoration:none;cursor:pointer;transition:transform .25s var(--ease),background-color .2s,box-shadow .25s var(--ease),border-color .2s,color .2s;-webkit-tap-highlight-color:transparent}
+.btn-accent{background:var(--gold-grad);color:var(--accent-ink);box-shadow:0 6px 18px rgba(232,184,125,.35);overflow:hidden;isolation:isolate}
+/* Reflet lumineux qui balaye le bouton principal au survol */
+.btn-accent::after{content:"";position:absolute;inset:-2px auto -2px 0;width:45%;z-index:-1;pointer-events:none;background:linear-gradient(105deg,transparent 0%,rgba(255,255,255,.55) 50%,transparent 100%);transform:translateX(-130%) skewX(-18deg);transition:transform 0s linear .7s}
+.btn .ico-arrow{transition:transform .25s var(--ease)}
 .btn-ghost{background:rgba(255,255,255,.06);color:#fff;border-color:rgba(255,255,255,.35)}
-.btn-ghost:hover{background:rgba(255,255,255,.14);border-color:#fff}
 .btn-ghost-dark{background:var(--navy-900);color:#fff}
 .btn-outline{background:transparent;color:var(--navy-900);border-color:var(--navy-900)}
-.btn-outline:hover{background:var(--navy-900);color:#fff}
+@media (hover:hover) and (pointer:fine){
+  .btn:hover{transform:translateY(-2px);box-shadow:0 10px 22px rgba(8,12,20,.18)}
+  .btn-accent:hover{box-shadow:0 12px 28px rgba(232,184,125,.5)}
+  .btn-accent:hover::after{transform:translateX(330%) skewX(-18deg);transition:transform .8s cubic-bezier(.4,0,.2,1)}
+  .btn:hover .ico-arrow{transform:translateX(4px)}
+  .btn-ghost:hover{background:rgba(255,255,255,.14);border-color:#fff}
+  .btn-outline:hover{background:var(--navy-900);color:#fff}
+}
+/* Retour tactile au clic / toucher */
+.btn:active,.btn:hover:active{transform:scale(.97);transition-duration:.1s}
 .btn-lg{min-height:56px;padding:.9em 1.6em;font-size:1.0625rem}
 .btn-sm{min-height:42px;padding:.55em 1.1em;font-size:.95rem}
 .btn-block{width:100%}
@@ -130,6 +139,14 @@ button,input,textarea{font:inherit;color:inherit}
 .mock-badge span{font-size:.8rem;color:var(--silver)}
 .mock-badge-ico{display:grid;place-items:center;width:38px;height:38px;border-radius:12px;background:var(--accent);color:var(--accent-ink)}
 .mock-badge-ico .ico{width:18px;height:18px}
+/* Arrivée du hero en cascade (CSS seul, aucun écran de chargement) */
+@keyframes rise{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+.hero-copy>*,.not-found .container>*{animation:rise .5s ease-out both}
+.hero-copy>:nth-child(2),.not-found .container>:nth-child(3){animation-delay:.1s}
+.hero-copy>:nth-child(3),.not-found .container>:nth-child(4){animation-delay:.2s}
+.hero-copy>:nth-child(4),.not-found .container>:nth-child(5){animation-delay:.3s}
+.hero-copy>:nth-child(5),.not-found .container>:nth-child(6){animation-delay:.4s}
+.hero-visual{animation:rise .6s ease-out .3s both}
 @keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
 @media (max-width:899px){.hero-visual{display:none}}
 @media (min-width:900px){
@@ -218,6 +235,7 @@ button,input,textarea{font:inherit;color:inherit}
 /* Étapes */
 .steps{list-style:none;display:grid;gap:18px;counter-reset:none}
 .step{position:relative;padding:28px;border-radius:20px;background:var(--cream);border:1px solid var(--line)}
+.section-cream .step{background:#fff}
 .step-num{display:grid;place-items:center;width:52px;height:52px;border-radius:16px;background:var(--gold-grad);color:var(--accent-ink);font-weight:800;font-size:1.4rem;margin-bottom:18px}
 .step h3{font-size:1.25rem}
 .step p{margin:0;color:var(--slate-600)}
@@ -326,10 +344,12 @@ html:not(.js) .recap{display:none}
 .not-found{min-height:100vh;display:flex;align-items:center}
 
 /* Animations discrètes */
-.js .reveal{opacity:0;transform:translateY(18px);transition:opacity .7s var(--ease),transform .7s var(--ease)}
+.js .reveal{opacity:0;transform:translateY(18px);transition:opacity .6s var(--ease),transform .6s var(--ease);transition-delay:var(--reveal-delay,0s)}
 .js .reveal.is-in{opacity:1;transform:none}
 @media (prefers-reduced-motion:reduce){
   html{scroll-behavior:auto}
   *,*::before,*::after{animation:none!important;transition:none!important}
   .js .reveal{opacity:1;transform:none}
+  .btn:hover,.btn:active,.card:hover{transform:none}
+  .btn-accent::after{display:none}
 }

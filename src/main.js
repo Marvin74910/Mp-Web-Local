@@ -31,12 +31,21 @@
     var io = new IntersectionObserver(function (entries) {
       entries.forEach(function (en) {
         if (en.isIntersecting) {
-          en.target.classList.add('is-in');
-          io.unobserve(en.target);
+          var el = en.target;
+          el.classList.add('is-in');
+          io.unobserve(el);
+          /* Une fois apparu, l'élément retrouve ses transitions normales (survol des cartes…) */
+          setTimeout(function () { el.classList.remove('reveal', 'is-in'); el.style.removeProperty('--reveal-delay'); }, 700 + (parseFloat(el.style.getPropertyValue('--reveal-delay')) || 0) * 1000);
         }
       });
     }, { rootMargin: '0px 0px -8% 0px', threshold: 0.08 });
-    reveals.forEach(function (el) { io.observe(el); });
+    /* Cascade : les blocs voisins (cartes, offres, étapes) apparaissent l'un après l'autre */
+    reveals.forEach(function (el) {
+      var i = 0, p = el.previousElementSibling;
+      while (p) { if (p.classList.contains('reveal')) i++; p = p.previousElementSibling; }
+      if (i) el.style.setProperty('--reveal-delay', Math.min(i, 4) * 0.09 + 's');
+      io.observe(el);
+    });
 
     if (bar && hero) {
       var heroVisible = true, contactVisible = false;

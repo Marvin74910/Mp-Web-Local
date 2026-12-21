@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+{{{head}}}
+</head>
+<body>
+{{{sprite}}}
+<a class="skip-link" href="#contenu">Aller au contenu</a>
+{{{header}}}
+
+<main id="contenu">
+  <section class="hero page-hero" aria-labelledby="titre-principal">
+    {{{heroTopo}}}
+    <div class="container hero-copy">
+      <p class="breadcrumb"><a href="/">Accueil</a> <span aria-hidden="true">›</span> Réalisations</p>
+      <h1 id="titre-principal">Réalisations et études de cas de sites locaux</h1>
+      <p class="hero-sub">Des projets réels et vérifiables, présentés honnêtement : ce qui a été fait, pourquoi, et pour quel résultat attendu.</p>
+      <div class="hero-actions">
+        <a class="btn btn-accent btn-lg" href="/?site=vitrine#contact">Demander une démo gratuite {{{icon_arrow}}}</a>
+        <a class="btn btn-ghost btn-lg" href="tel:{{phone.e164}}">{{{icon_phone}}} {{phone.display}}</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section-cream" aria-label="Études de cas">
+    <div class="container">
+      <div class="projects">
+{{{caseStudies}}}
+      </div>
+      <p class="pricing-note reveal">Je présente uniquement des projets réels. Les maquettes éventuelles sont signalées « Concept / Démo ».</p>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="titre-offres">
+    <div class="container container-narrow prose reveal">
+      <h2 id="titre-offres">Un site de ce type pour votre entreprise</h2>
+      <p>Ces méthodes sont celles appliquées dans les offres <a href="/site-vitrine">Site vitrine dès {{priceVitrine}} €</a> et <a href="/site-pro">Site pro dès {{pricePro}} €</a>, avec une démo avant signature.</p>
+    </div>
+  </section>
+
+  <section class="section section-navy cta-band" aria-labelledby="titre-cta">
+    <div class="container cta-inner reveal">
+      <h2 id="titre-cta">Parlons de votre projet</h2>
+      <p class="lead">Devis gratuit et démo avant signature, {{response.label}}.</p>
+      <div class="hero-actions">
+        <a class="btn btn-accent btn-lg" href="/?site=vitrine#contact">Demander une démo gratuite {{{icon_arrow}}}</a>
+        <a class="btn btn-ghost btn-lg" href="tel:{{phone.e164}}">{{{icon_phone}}} {{phone.display}}</a>
+      </div>
+    </div>
+  </section>
+</main>
+
+{{{footer}}}
+{{{mobileBar}}}
+
+<script>{{{script}}}</script>
+</body>
+</html>

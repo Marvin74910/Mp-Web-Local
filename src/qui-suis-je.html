@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+{{{head}}}
+</head>
+<body>
+{{{sprite}}}
+<a class="skip-link" href="#contenu">Aller au contenu</a>
+{{{header}}}
+
+<main id="contenu">
+  <section class="hero page-hero" aria-labelledby="titre-principal">
+    {{{heroTopo}}}
+    <div class="container hero-copy">
+      <p class="breadcrumb"><a href="/">Accueil</a> <span aria-hidden="true">›</span> Qui suis-je</p>
+      <h1 id="titre-principal">À propos de MP Web Local : votre interlocuteur local</h1>
+      <p class="hero-sub">Je m'appelle {{legal.ownerName}}. Basé à {{address.locality}}, je crée et suis les sites internet des artisans, commerces et restaurants du secteur.</p>
+      <div class="hero-actions">
+        <a class="btn btn-accent btn-lg" href="/?site=vitrine#contact">Demander une démo gratuite {{{icon_arrow}}}</a>
+        <a class="btn btn-ghost btn-lg" href="tel:{{phone.e164}}">{{{icon_phone}}} {{phone.display}}</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="titre-approche">
+    <div class="container container-narrow prose reveal">
+      <h2 id="titre-approche">Une approche pragmatique, testée sur ma propre entreprise</h2>
+      <p>Avant de proposer ce service, je l'ai appliqué à ma propre activité : <a href="https://mp-autoperfection.fr" target="_blank" rel="noopener noreferrer">mp-autoperfection.fr<span class="sr-only"> (nouvel onglet)</span></a>, un service de nettoyage auto et textile. Tarifs transparents, pages claires, conformité légale, optimisation mobile et SEO local : je sais ce qui compte pour un pro qui veut être trouvé dans son secteur<!--if:showRealisations--> (<a href="/realisations">voir l'étude de cas</a>)<!--endif:showRealisations-->.</p>
+      <p>{{brand}} est une micro-entreprise ({{legal.status}}) créée le {{legal.creationDate}}.</p>
+    </div>
+  </section>
+
+  <section class="section section-cream" aria-labelledby="titre-methode">
+    <div class="container container-narrow prose reveal">
+      <h2 id="titre-methode">Ma méthode : une démo d'abord, la mise en ligne ensuite</h2>
+      <ol class="plain-steps">
+        <li><strong>Démo rapide avant signature :</strong> vous voyez votre futur site avant de vous engager.</li>
+        <li><strong>Mise en ligne complète :</strong> conformité légale, SEO local, performance et, avec le <a href="/site-pro">Site pro</a>, espace pro sécurisé.</li>
+      </ol>
+      <p>Les tarifs sont affichés clairement : <a href="/site-vitrine">Site vitrine dès {{priceVitrine}} €</a>, <a href="/site-pro">Site pro dès {{pricePro}} €</a>, suivi mensuel à {{priceEss}} € ou {{priceVis}} € par mois.</p>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="titre-dispo">
+    <div class="container container-narrow prose reveal">
+      <h2 id="titre-dispo">Horaires, délai de réponse et zone d'intervention</h2>
+      <ul class="info-list">
+        <li>{{{icon_clock}}} <span><strong>Horaires :</strong> {{hours.label}}.</span></li>
+        <li>{{{icon_phone}}} <span><strong>Délai :</strong> {{response.label}}, au <a href="tel:{{phone.e164}}">{{phone.display}}</a> ou par e-mail à <a href="mailto:{{email}}">{{email}}</a>.</span></li>
+        <li>{{{icon_pin}}} <span><strong>Zone :</strong> rayon de {{zones.radiusKm}} km autour de {{address.locality}}, en priorité {{zonesPriority}} ; également {{zonesSecondary}}.</span></li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="section section-navy cta-band" aria-labelledby="titre-cta">
+    <div class="container cta-inner reveal">
+      <h2 id="titre-cta">Parlons de votre projet</h2>
+      <p class="lead">Devis gratuit et démo avant signature, {{response.label}}.</p>
+      <div class="hero-actions">
+        <a class="btn btn-accent btn-lg" href="/?site=vitrine#contact">Demander une démo gratuite {{{icon_arrow}}}</a>
+        <a class="btn btn-ghost btn-lg" href="tel:{{phone.e164}}">{{{icon_phone}}} {{phone.display}}</a>
+      </div>
+    </div>
+  </section>
+</main>
+
+{{{footer}}}
+{{{mobileBar}}}
+
+<script>{{{script}}}</script>
+</body>
+</html>

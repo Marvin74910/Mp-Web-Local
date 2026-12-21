@@ -5,16 +5,18 @@
         {{{logo}}}
         <span class="logo-text">Web <span>Local</span></span>
       </a>
-      <p>Création de sites internet et visibilité sur Google pour les artisans, commerçants et garagistes de Haute-Savoie, Savoie et Ain.</p>
+      <p>Création de sites internet pour artisans, commerces et restaurants autour de {{address.locality}} : {{zonesPriority}}, ainsi que {{zonesSecondary}} (rayon de {{zones.radiusKm}} km).</p>
     </div>
-    <nav class="footer-nav" aria-label="Liens rapides">
-      <p class="footer-title">Liens rapides</p>
+    <nav class="footer-nav" aria-label="Pages du site">
+      <p class="footer-title">Offres & infos</p>
       <ul>
-        <li><a href="/#avantages">Ce que j'apporte</a></li>
-        <li><a href="/#tarifs">Tarifs</a></li>
-        <!--if:showRealisations--><li><a href="/#realisations">Réalisations</a></li><!--endif:showRealisations-->
-        <li><a href="/#etapes">Comment ça marche</a></li>
-        <li><a href="/#contact">Contact & devis</a></li>
+        <li><a href="/site-vitrine">Site vitrine dès {{priceVitrine}} €</a></li>
+        <li><a href="/site-pro">Site pro dès {{pricePro}} €</a></li>
+        <li><a href="/#tarifs">Tarifs & suivi mensuel</a></li>
+        <!--if:showRealisations--><li><a href="/realisations">Réalisations</a></li><!--endif:showRealisations-->
+        <li><a href="/qui-suis-je">Qui suis-je</a></li>
+        <li><a href="/#faq">Questions fréquentes</a></li>
+        <li><a href="/#contact">Demander un devis gratuit</a></li>
       </ul>
     </nav>
     <div class="footer-contact">
@@ -22,12 +24,14 @@
       <ul>
         <li><a href="tel:{{phone.e164}}">{{{icon_phone}}} {{phone.display}}</a></li>
         <li><a href="mailto:{{email}}">{{{icon_mail}}} {{email}}</a></li>
-        <li>{{{icon_pin}}} Haute-Savoie (74), Savoie (73), Ain (01)</li>
+        <li>{{{icon_clock}}} <span>{{hours.label}} · {{response.short}}</span></li>
+        <li>{{{icon_pin}}} <span>{{address.postalCode}} {{address.locality}}</span></li>
+        <!--if:hasGoogle--><li>{{{googleLink}}}</li><!--endif:hasGoogle-->
       </ul>
     </div>
   </div>
   <div class="container footer-bottom">
-    <p>© <span data-year>{{year}}</span> {{brand}} — {{ownerName}}, {{legalStatus}} · SIRET {{siret}} · {{vatMention}}</p>
+    <p>© <span data-year>{{year}}</span> {{brand}} — {{legal.ownerName}}, {{legal.status}} · SIRET {{legal.siret}} · {{legal.vatMention}}</p>
     <p><a href="/mentions-legales">Mentions légales & confidentialité</a></p>
   </div>
 </footer>

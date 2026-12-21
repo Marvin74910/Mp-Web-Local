@@ -1,6 +1,6 @@
 (function () {
   'use strict';
-  var d = document;
+  var d = document, w = window;
 
   /* Menu mobile */
   var toggle = d.querySelector('.menu-toggle');
@@ -150,13 +150,29 @@
   }
   // Boutons de la section Tarifs : défilement vers le formulaire (lien #contact) + offre pré-cochée
   d.querySelectorAll('[data-pick-site], [data-pick-suivi]').forEach(function (a) {
-    a.addEventListener('click', function () {
-      if (!offerForm) return;
+    a.addEventListener('click', function (e) {
+      if (!offerForm) return; // autre page : le lien /?site=…#contact pré-sélectionne l'offre à l'arrivée
       var name = a.hasAttribute('data-pick-site') ? 'site' : 'suivi';
       var input = offerForm.querySelector('input[name="' + name + '"][value="' + a.getAttribute('data-pick-' + name) + '"]');
       if (input) { input.checked = true; updateOffers(); }
+      var target = d.getElementById('contact');
+      if (target) {
+        e.preventDefault();
+        target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        if (history.replaceState) history.replaceState(null, '', '#contact');
+      }
     });
   });
+  /* Pré-sélection depuis les pages offres : /?site=pro#contact ou /?suivi=visibilite#contact */
+  if (offerForm && w.URLSearchParams) {
+    var params = new URLSearchParams(w.location.search);
+    ['site', 'suivi'].forEach(function (name) {
+      var v = params.get(name);
+      var input = v && offerForm.querySelector('input[name="' + name + '"][value="' + v.replace(/[^a-z0-9-]/gi, '') + '"]');
+      if (input) input.checked = true;
+    });
+    updateOffers();
+  }
 
   /* Formulaire de contact */
   var form = d.getElementById('contact-form');
@@ -204,7 +220,7 @@
           return r.json().catch(function () { return {}; }).then(function (j) {
             if (!r.ok || !j.ok) throw new Error(j.error || r.status);
             form.reset();
-            setStatus('Merci ! Votre demande est bien partie, je vous rappelle très vite.', true);
+            setStatus('Merci ! Votre demande est bien partie : je vous réponds sous 2 h (lundi au samedi, 8h–20h).', true);
           });
         })
         .catch(function (e) {

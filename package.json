@@ -2,7 +2,7 @@
   "name": "mp-web-local",
   "version": "1.0.0",
   "private": true,
-  "description": "Site one-page de MP Web Local — création de sites internet en Haute-Savoie, Savoie et Ain.",
+  "description": "Site de MP Web Local — création de sites internet pour artisans et commerces (74, 01, 73).",
   "type": "module",
   "scripts": {
     "build": "node build.mjs",

@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+{{{head}}}
+</head>
+<body>
+{{{sprite}}}
+<a class="skip-link" href="#contenu">Aller au contenu</a>
+{{{header}}}
+
+<main id="contenu">
+  <section class="hero page-hero" aria-labelledby="titre-principal">
+    {{{heroTopo}}}
+    <div class="container hero-copy">
+      <p class="breadcrumb"><a href="/">Accueil</a> <span aria-hidden="true">›</span> Site pro</p>
+      <h1 id="titre-principal">Site pro sur mesure avec réservation et espace pro sécurisé</h1>
+      <p class="hero-sub">Dès {{pricePro}} € pour les restaurants et les professionnels qui veulent prendre des réservations ou des commandes en ligne, autour de {{address.locality}}, Valserhône, Seyssel, Rumilly et Annecy.</p>
+      <div class="hero-actions">
+        <a class="btn btn-accent btn-lg" href="/?site=pro#contact">Demander une démo gratuite {{{icon_arrow}}}</a>
+        <a class="btn btn-ghost btn-lg" href="tel:{{phone.e164}}">{{{icon_phone}}} {{phone.display}}</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="titre-pourqui">
+    <div class="container container-narrow prose reveal">
+      <h2 id="titre-pourqui">Pour qui est fait le Site pro ?</h2>
+      <p>Pour les <strong>restaurants</strong>, traiteurs et <strong>professionnels</strong> qui ont besoin de plus qu'une vitrine : prise de réservation ou de commande en ligne, carte ou catalogue tenu à jour à un seul endroit, et plusieurs pages pour chaque service ou secteur.</p>
+      <p>L'<strong>espace pro sécurisé</strong> sépare deux types de comptes : un compte <strong>client</strong> et un compte <strong>admin</strong>, chacun avec ses propres accès.</p>
+    </div>
+  </section>
+
+  <section class="section section-cream" aria-labelledby="titre-inclus">
+    <div class="container">
+      <header class="section-head reveal">
+        <p class="kicker">Ce qui est inclus</p>
+        <h2 id="titre-inclus">Ce que comprend le Site pro à partir de {{pricePro}} €</h2>
+      </header>
+      {{{cardPro}}}
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="titre-suivi">
+    <div class="container">
+      <header class="section-head reveal">
+        <p class="kicker">Suivi mensuel</p>
+        <h2 id="titre-suivi">Le suivi mensuel qui accompagne votre site pro</h2>
+        <p class="lead">Obligatoire avec une création, sans engagement de durée.</p>
+      </header>
+      {{{pricingSuiviPage}}}
+      <p class="pricing-note reveal">Prix nets — {{legal.vatMention}}. Devis gratuit et sans engagement.</p>
+    </div>
+  </section>
+
+  <section class="section section-cream" aria-labelledby="titre-methode">
+    <div class="container container-narrow prose reveal">
+      <h2 id="titre-methode">Comment se déroule la création de votre site pro</h2>
+      <ol class="plain-steps">
+        <li><strong>Démo rapide avant signature :</strong> on définit vos besoins (réservation, commande, carte, accès), puis je vous présente une démo.</li>
+        <li><strong>Mise en ligne complète :</strong> pages par service, SEO local multi-pages, mentions légales, espace pro sécurisé, performance mobile.</li>
+        <li><strong>Suivi mensuel :</strong> hébergement, sécurité et petites modifications, sans engagement de durée.</li>
+      </ol>
+      <!--if:showRealisations--><p>Voir une <a href="/realisations">étude de cas réelle</a> de site local.</p><!--endif:showRealisations-->
+      <p>Un site plus simple suffit ? Découvrez le <a href="/site-vitrine">Site vitrine dès {{priceVitrine}} €</a>.</p>
+    </div>
+  </section>
+
+  <section class="section section-navy cta-band" aria-labelledby="titre-cta">
+    <div class="container cta-inner reveal">
+      <h2 id="titre-cta">Parlons de votre projet</h2>
+      <p class="lead">Devis gratuit et démo avant signature, {{response.label}}.</p>
+      <div class="hero-actions">
+        <a class="btn btn-accent btn-lg" href="/?site=pro#contact">Demander une démo gratuite {{{icon_arrow}}}</a>
+        <a class="btn btn-ghost btn-lg" href="tel:{{phone.e164}}">{{{icon_phone}}} {{phone.display}}</a>
+      </div>
+    </div>
+  </section>
+</main>
+
+{{{footer}}}
+{{{mobileBar}}}
+
+<script>{{{script}}}</script>
+</body>
+</html>

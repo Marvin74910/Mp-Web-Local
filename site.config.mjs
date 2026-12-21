@@ -29,7 +29,7 @@ export default {
     publicationDirector: 'Marvin Pretotto',
     // Numéro et rue : affichés UNIQUEMENT dans les mentions légales (jamais sur l'accueil ni dans les données Google).
     // Laisser vide tant qu'ils ne sont pas renseignés (rien de visible ne s'affiche).
-    street: '',
+    street: '550 route des prés de Roget',
     host: {
       name: 'Vercel Inc.',
       address: '440 N Barranca Ave #4133, Covina, CA 91723, États-Unis',
